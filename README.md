@@ -2,7 +2,7 @@
 
 쏘윌아이영어학원 홈페이지이자 내부용 관리 포털입니다.
 
-- 공개 페이지: 메인 캘린더(`/`), 선생님·프로그램 소개(`/teachers/`), 웹 입학원서(`/admission/`)
+- 공개 페이지: 메인 캘린더(`/`), 선생님·프로그램 소개(`/teachers/`), 자료실(`/resources/`), 웹 입학원서(`/admission/`)
   - 기존 `/calendar/` 주소는 `/`로 리다이렉트됩니다.
 - 로그인이 필요한 내부 페이지: 급여 정산(`/payroll/`), 학원 관리·반별 일지(`/timetable/`)
 
@@ -28,3 +28,11 @@
 - 캘린더(공개·메인): https://sowilli.github.io/  (구주소 `/calendar/`는 메인으로 리다이렉트)
 - 급여 정산(관리자): https://sowilli.github.io/payroll/
 - 선생님·프로그램 소개(공개): https://sowilli.github.io/teachers/
+- 자료실(공개 — 겨울특강 포스터·신청서·안내문, 강사·관리자용 링크 모음): https://sowilli.github.io/resources/
+
+## 자료실 (`/resources/`)
+
+- 쏘윌아이영어학원 관련 자료를 모으는 기준 페이지입니다. 새 자료가 생기면 이 페이지에 추가합니다.
+- 겨울특강 포스터 3종(통합·초등부·중고등부)은 `resources/posters/`에 원본 PNG와 화면용 `-preview.webp`로 보관합니다.
+  - 최종 포스터는 2026-12-17 08:50 저장본(`통합_포스터_최종완성본` → `winter-2027-all.png`) 기준입니다(반명: Grammar Master · Grammar Breakthrough · High School Prime).
+- 강사 실명·시급·학생 명단·급여 등 내부 정보가 담긴 원본 파일(xlsx·docx)은 공개 저장소에 올리지 않습니다. 강사·관리자용은 `/payroll/`, `/timetable/` 링크만 겁니다.
