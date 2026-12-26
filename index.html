@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  쏘윌아이영어학원 — 쏘윌아이 캘린더 (sowill-calendar.html)  |  단일 HTML 파일
+  ----------------------------------------------------------------------------
+  · 로고(sowill_logo_purple.png)는 base64 data URI 로 인라인 임베드되어 있어
+    이 파일 하나만 올리면 이미지가 그대로 표시됩니다. (외부 이미지/폰트 의존 없음)
+  · 일정 수정은 아래 <script> 맨 위의 EVENTS 배열만 고치면 됩니다.
+  · '최종 업데이트' 날짜는 <span id="calUpdated">2026-12-25</span> 부분을 수정하세요.
+  · 상단 메뉴·바로가기·푸터의 링크는 각 <a href="..."> 를 직접 수정하세요.
+  · 카카오톡 공유용 OG 메타태그(og:title, og:description, og:type) 포함.
+  · 배포 위치 가정: https://sowilli.github.io/
+  ============================================================================
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>쏘윌아이 캘린더 | 쏘윌아이영어학원 홈페이지</title>
+  <meta name="description" content="쏘윌아이영어학원의 2027 겨울특강·휴강·공휴일·신학기 개강 일정을 한눈에 확인하세요. 서울대입구역 초중등 영어 전문학원.">
+  <meta name="keywords" content="쏘윌아이영어학원,쏘윌아이 캘린더,2027 겨울특강,봉천동 영어학원,서울대입구역 영어학원,학원 일정,학사일정">
+  <meta name="theme-color" content="#6933AB">
+  <meta name="theme-color" content="#0F0B17" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236933AB'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='800' font-style='italic' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
+  <!-- 카카오톡·SNS 공유용 Open Graph -->
+  <meta property="og:title" content="쏘윌아이 캘린더 | 쏘윌아이영어학원 학사 일정·겨울특강">
+  <meta property="og:description" content="2027 겨울특강부터 신학기 개강까지 — 쏘윌아이영어학원 학원 일정을 한눈에 확인하세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="쏘윌아이영어학원 홈페이지">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://sowilli.github.io/">
+  <meta property="og:image" content="admission/sowill_logo_purple.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="421">
+  <meta property="og:image:height" content="171">
+  <meta property="og:image:alt" content="쏘윌아이영어학원 로고 — So will ELITE ENGLISH EDUCATION">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="쏘윌아이 캘린더 | 쏘윌아이영어학원 홈페이지">
+  <meta name="twitter:description" content="2027 겨울특강부터 신학기 개강까지 — 쏘윌아이영어학원 학원 일정을 한눈에 확인하세요.">
+<style>
+/* ==========================================================================
+   1. 기본 설정 — 쏘윌아이영어학원 브랜드 보라(#6933AB) + 따뜻한 카드형 UI
+   ========================================================================== */
+:root{
+  color-scheme:light;
+  --purple:#6933AB;
+  --purple-dark:#53268C;
+  --purple-2:#7E4CC2;
+  --purple-soft:#F3EEFA;
+  --purple-soft-2:#E5D9F5;
+  --accent-ink:#53268C;
+  --accent-border:#D6C5EE;
+  --ink:#221A31;
+  --ink-2:#4A4159;
+  --muted:#7A728B;
+  --line:#E7E1EF;
+  --line-soft:#EFE9F7;
+  --line-input:#E2D8F0;
+  --bg:#FAF8FD;
+  --surface:#FFFFFF;
+  --surface-subtle:#FDFBFF;
+  --surface-head:#FEFDFF;
+  --surface-hover:#FCFAFF;
+  --surface-detail:#FCFAFF;
+  --header-bg:rgba(255,255,255,.94);
+  --utility-bg:#F7F3FC;
+  --utility-sep:#DDD4EA;
+  --hero-bg:linear-gradient(150deg,#F1E9FA 0%,#F8F4FE 45%,#FFF8EF 100%);
+  --hero-border:#E8DFF4;
+  --cal-sec-bg:linear-gradient(180deg,#FAF8FD 0%,#F7F3FB 100%);
+  --share-bg:linear-gradient(140deg,#F8F4FE 0%,#FFFBF5 100%);
+  --warm:#FFF7EC;
+  --warm-ink:#8A5A12;
+  --sun-text:#C53030;
+  --sat-text:#2563EB;
+  --holiday-ink:#B91C1C;
+  --day-hover-border:rgba(105,51,171,.45);
+  --up-item-border:#E9DFF5;
+  --ev-border:#EBE4F5;
+  --ev-holiday-bg:#FFFAFA;
+  --ev-holiday-border:#F6DADA;
+  --ev-off-bg:#FBFCFE;
+  --ev-off-border:#E3E9F1;
+  --dash-border:#DCD1EC;
+  --toast-bg:rgba(34,26,49,.94);
+  --footer-bg:#221A31;
+  --nav-bg:rgba(255,255,255,.96);
+  --nav-ink:#7A728B;
+  --chip-class-bg:#E3EDFF; --chip-class-ink:#1D4ED8;
+  --chip-special-bg:#EFE7FA; --chip-special-ink:#53268C;
+  --chip-exam-bg:#FFEDD9; --chip-exam-ink:#C2410C;
+  --chip-event-bg:#FCE7F3; --chip-event-ink:#BE185D;
+  --chip-consult-bg:#D9F4EE; --chip-consult-ink:#0F766E;
+  --chip-off-bg:#EDF1F6; --chip-off-ink:#475569;
+  --chip-holiday-bg:#FDE7E7; --chip-holiday-ink:#B91C1C;
+  --header-h:62px;
+  --utility-h:0px;
+  --cat-class:#2563EB;
+  --cat-special:#6933AB;
+  --cat-exam:#EA580C;
+  --cat-event:#DB2777;
+  --cat-consult:#0D9488;
+  --cat-off:#64748B;
+  --cat-holiday:#DC2626;
+}
+@media (min-width:768px){
+  :root{ --header-h:74px; --utility-h:36px; }
+}
+
+/* ==========================================================================
+   다크 모드 — 시스템 설정(prefers-color-scheme) 또는 테마 토글(html[data-theme])
+   ========================================================================== */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --purple:#6933AB;
+    --purple-dark:#53268C;
+    --purple-2:#B794F6;
+    --purple-soft:#2C2045;
+    --purple-soft-2:#3A2B58;
+    --accent-ink:#C9AEFB;
+    --accent-border:#4A3970;
+    --ink:#F2ECFA;
+    --ink-2:#CFC4E2;
+    --muted:#A69ABC;
+    --line:#33284A;
+    --line-soft:#2E2442;
+    --line-input:#3F3259;
+    --bg:#0F0B17;
+    --surface:#1A1426;
+    --surface-subtle:#1E1830;
+    --surface-head:#201931;
+    --surface-hover:#231B36;
+    --surface-detail:#181224;
+    --header-bg:rgba(22,16,33,.94);
+    --utility-bg:#151022;
+    --utility-sep:#3A2E52;
+    --hero-bg:linear-gradient(150deg,#1E1530 0%,#171126 45%,#1A141C 100%);
+    --hero-border:#30254A;
+    --cal-sec-bg:linear-gradient(180deg,#0F0B17 0%,#120D1D 100%);
+    --share-bg:linear-gradient(140deg,#1D1630 0%,#1A1520 100%);
+    --warm:#33260F;
+    --warm-ink:#F3D28C;
+    --sun-text:#F87171;
+    --sat-text:#60A5FA;
+    --holiday-ink:#F87171;
+    --day-hover-border:#7B57C4;
+    --up-item-border:#352A50;
+    --ev-border:#322848;
+    --ev-holiday-bg:#2A1719;
+    --ev-holiday-border:#5B2A2E;
+    --ev-off-bg:#1C1A26;
+    --ev-off-border:#30364A;
+    --dash-border:#3D3059;
+    --toast-bg:rgba(62,50,88,.97);
+    --footer-bg:#0B0812;
+    --nav-bg:rgba(20,15,30,.96);
+    --nav-ink:#A69ABC;
+    --chip-class-bg:#1E3157; --chip-class-ink:#93C5FD;
+    --chip-special-bg:#35245A; --chip-special-ink:#D6BCFA;
+    --chip-exam-bg:#43250F; --chip-exam-ink:#FDBA74;
+    --chip-event-bg:#451B32; --chip-event-ink:#F9A8D4;
+    --chip-consult-bg:#0F3A35; --chip-consult-ink:#5EEAD4;
+    --chip-off-bg:#28303F; --chip-off-ink:#CBD5E1;
+    --chip-holiday-bg:#421719; --chip-holiday-ink:#FCA5A5;
+    --cat-class:#60A5FA;
+    --cat-special:#B794F6;
+    --cat-exam:#FB923C;
+    --cat-event:#F472B6;
+    --cat-consult:#2DD4BF;
+    --cat-off:#94A3B8;
+    --cat-holiday:#F87171;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --purple:#6933AB;
+  --purple-dark:#53268C;
+  --purple-2:#B794F6;
+  --purple-soft:#2C2045;
+  --purple-soft-2:#3A2B58;
+  --accent-ink:#C9AEFB;
+  --accent-border:#4A3970;
+  --ink:#F2ECFA;
+  --ink-2:#CFC4E2;
+  --muted:#A69ABC;
+  --line:#33284A;
+  --line-soft:#2E2442;
+  --line-input:#3F3259;
+  --bg:#0F0B17;
+  --surface:#1A1426;
+  --surface-subtle:#1E1830;
+  --surface-head:#201931;
+  --surface-hover:#231B36;
+  --surface-detail:#181224;
+  --header-bg:rgba(22,16,33,.94);
+  --utility-bg:#151022;
+  --utility-sep:#3A2E52;
+  --hero-bg:linear-gradient(150deg,#1E1530 0%,#171126 45%,#1A141C 100%);
+  --hero-border:#30254A;
+  --cal-sec-bg:linear-gradient(180deg,#0F0B17 0%,#120D1D 100%);
+  --share-bg:linear-gradient(140deg,#1D1630 0%,#1A1520 100%);
+  --warm:#33260F;
+  --warm-ink:#F3D28C;
+  --sun-text:#F87171;
+  --sat-text:#60A5FA;
+  --holiday-ink:#F87171;
+  --day-hover-border:#7B57C4;
+  --up-item-border:#352A50;
+  --ev-border:#322848;
+  --ev-holiday-bg:#2A1719;
+  --ev-holiday-border:#5B2A2E;
+  --ev-off-bg:#1C1A26;
+  --ev-off-border:#30364A;
+  --dash-border:#3D3059;
+  --toast-bg:rgba(62,50,88,.97);
+  --footer-bg:#0B0812;
+  --nav-bg:rgba(20,15,30,.96);
+  --nav-ink:#A69ABC;
+  --chip-class-bg:#1E3157; --chip-class-ink:#93C5FD;
+  --chip-special-bg:#35245A; --chip-special-ink:#D6BCFA;
+  --chip-exam-bg:#43250F; --chip-exam-ink:#FDBA74;
+  --chip-event-bg:#451B32; --chip-event-ink:#F9A8D4;
+  --chip-consult-bg:#0F3A35; --chip-consult-ink:#5EEAD4;
+  --chip-off-bg:#28303F; --chip-off-ink:#CBD5E1;
+  --chip-holiday-bg:#421719; --chip-holiday-ink:#FCA5A5;
+  --cat-class:#60A5FA;
+  --cat-special:#B794F6;
+  --cat-exam:#FB923C;
+  --cat-event:#F472B6;
+  --cat-consult:#2DD4BF;
+  --cat-off:#94A3B8;
+  --cat-holiday:#F87171;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-top:calc(var(--header-h) + var(--utility-h));
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+main{flex:1}
+.container{width:100%;max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}
+@media (min-width:640px){ .container{padding-left:24px;padding-right:24px} }
+@media (min-width:1024px){ .container{padding-left:32px;padding-right:32px} }
+:focus-visible{outline:3px solid var(--purple-2);outline-offset:2px;border-radius:6px}
+
+/* ==========================================================================
+   2. 머리글 — 로고 + 메뉴(입학원서·겨울특강 신청·네이버 블로그·교재몰·전화)
+   ========================================================================== */
+.site-header{position:fixed;top:0;left:0;width:100%;z-index:60;display:flex;flex-direction:column}
+.utility{display:none;background:var(--utility-bg);border-bottom:1px solid var(--line)}
+@media (min-width:768px){ .utility{display:block} }
+.utility-inner{
+  max-width:1240px;margin:0 auto;padding:0 32px;height:36px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;font-weight:600;color:var(--muted);
+}
+.utility-group{display:flex;align-items:center;gap:12px}
+.utility-group a{display:inline-flex;align-items:center;gap:4px;transition:color .2s}
+.utility-group a:hover{color:var(--accent-ink)}
+.utility-sep{width:1px;height:11px;background:var(--utility-sep)}
+.main-bar{
+  background:var(--header-bg);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 20px -16px rgba(53,24,104,.4);
+}
+.main-bar-inner{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;flex:1;min-width:0}
+.brand img{height:38px;width:auto;display:block;border-radius:8px}
+@media (min-width:768px){ .brand img{height:44px} }
+.main-nav{display:none}
+@media (min-width:768px){ .main-nav{display:flex;align-items:center;gap:4px;flex-shrink:0} }
+.nav-link{
+  display:inline-flex;align-items:center;height:38px;padding:0 12px;border-radius:999px;
+  font-size:14.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
+  transition:color .2s,background .2s;
+}
+.nav-link:hover{color:var(--accent-ink);background:var(--purple-soft)}
+.nav-tel{
+  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;margin-left:8px;
+  border-radius:999px;background:var(--purple);color:#fff;font-size:14px;font-weight:800;
+  letter-spacing:.01em;white-space:nowrap;transition:background .2s,transform .2s;
+}
+.nav-tel:hover{background:var(--purple-dark);transform:translateY(-1px)}
+.nav-tel svg{width:14px;height:14px;flex-shrink:0}
+@media (min-width:768px) and (max-width:999px){
+  .nav-link{font-size:13px;padding:0 8px}
+  .nav-tel{font-size:12.5px;padding:0 11px;margin-left:4px}
+  .main-nav{gap:1px}
+}
+.menu-toggle{
+  display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex-shrink:0;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-2);cursor:pointer;
+}
+.menu-toggle svg{width:22px;height:22px}
+@media (min-width:768px){ .menu-toggle{display:none} }
+.mobile-menu{
+  position:fixed;top:calc(var(--header-h) + var(--utility-h));left:0;width:100%;z-index:59;
+  background:var(--surface);border-bottom:1px solid var(--line);
+  box-shadow:0 18px 30px -18px rgba(53,24,104,.4);
+  max-height:0;opacity:0;overflow:hidden;transition:max-height .3s,opacity .25s;
+}
+.mobile-menu.is-open{max-height:80vh;opacity:1;overflow-y:auto}
+@media (min-width:768px){ .mobile-menu{display:none} }
+.mobile-menu-inner{padding:10px 16px 20px;display:flex;flex-direction:column;gap:2px}
+.mobile-link{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 12px;border-radius:12px;font-size:15.5px;font-weight:700;color:var(--ink-2);
+}
+.mobile-link:hover{background:var(--purple-soft);color:var(--accent-ink)}
+.mobile-link svg{width:15px;height:15px;color:#B3A5C8}
+.mobile-link.mobile-tel{margin-top:8px;justify-content:center;gap:8px;background:var(--purple);color:#fff}
+.mobile-link.mobile-tel:hover{background:var(--purple-dark);color:#fff}
+.mobile-link.mobile-tel svg{color:#fff}
+
+/* ==========================================================================
+   3. 히어로 — So will Calendar
+   ========================================================================== */
+.hero{
+  position:relative;overflow:hidden;
+  padding:26px 0 22px;
+  background:var(--hero-bg);
+  border-bottom:1px solid var(--hero-border);
+}
+.hero::after{
+  content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(126,76,194,.20),rgba(126,76,194,0) 70%);pointer-events:none;
+}
+.hero::before{
+  content:"";position:absolute;left:-80px;bottom:-130px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.14),rgba(245,158,11,0) 70%);pointer-events:none;
+}
+.hero .container{position:relative;z-index:1}
+@media (min-width:768px){ .hero{padding:52px 0 42px} }
+.hero .eyebrow{
+  margin:0 0 8px;font-size:12px;line-height:1.4;font-weight:800;
+  letter-spacing:.08em;color:var(--accent-ink);
+}
+@media (min-width:768px){ .hero .eyebrow{font-size:14px} }
+.hero h1{
+  margin:0 0 10px;font-size:32px;line-height:1.22;font-weight:800;
+  letter-spacing:-.03em;color:var(--ink);word-break:keep-all;
+}
+.hero h1 em{font-style:normal;color:var(--accent-ink)}
+@media (min-width:768px){ .hero h1{font-size:50px} }
+.hero-lead{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
+.hero-lead strong{font-weight:800;color:var(--ink);background:linear-gradient(transparent 64%,rgba(126,76,194,.18) 64%);padding:0 1px;border-radius:2px}
+@media (min-width:768px){ .hero-lead{font-size:17px} }
+.hero-info{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 13px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-input);font-size:12px;line-height:1.45;font-weight:700;
+  color:var(--accent-ink);white-space:nowrap;
+}
+.hero-pill b{font-weight:800}
+.hero-pill svg{width:13px;height:13px;flex-shrink:0;color:var(--accent-ink)}
+@media (min-width:768px){ .hero-pill{font-size:13px;padding:6px 15px} }
+.hero-share{
+  background:var(--purple-soft);border-color:var(--accent-border);color:var(--accent-ink);cursor:pointer;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.hero-share:hover{border-color:var(--purple);background:var(--surface);transform:translateY(-2px)}
+
+/* ==========================================================================
+   4. 다가오는 일정
+   ========================================================================== */
+.cal-sec{padding:18px 0 30px;background:var(--cal-sec-bg)}
+@media (min-width:768px){ .cal-sec{padding:30px 0 46px} }
+.cal-up{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:14px 14px 13px;margin:0 0 14px;
+  box-shadow:0 18px 36px -30px rgba(53,24,104,.35);
+}
+@media (min-width:768px){ .cal-up{padding:18px 22px 17px;margin-bottom:18px} }
+.cal-up-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+.cal-up-title{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+@media (min-width:768px){ .cal-up-title{font-size:16px} }
+.cal-up-sub{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+@media (min-width:768px){ .cal-up-sub{font-size:12px} }
+.cal-up-list{display:flex;flex-wrap:wrap;gap:7px}
+.cal-up-item{
+  display:inline-flex;align-items:center;gap:7px;max-width:100%;min-width:0;
+  padding:7px 12px 7px 10px;border:1.5px solid var(--up-item-border);border-radius:999px;background:var(--surface-subtle);
+  color:var(--ink-2);font-size:12px;line-height:1.4;font-weight:600;text-align:left;cursor:pointer;
+  transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;
+}
+@media (min-width:768px){ .cal-up-item{font-size:13px;padding:8px 15px 8px 12px} }
+.cal-up-item:hover{border-color:var(--purple);background:var(--surface);transform:translateY(-1px);box-shadow:0 10px 18px -14px rgba(105,51,171,.55)}
+.cal-up-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%}
+.cal-up-date{flex:0 0 auto;font-weight:800;color:var(--accent-ink);white-space:nowrap}
+.cal-up-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:700}
+.cal-up-empty{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+/* ==========================================================================
+   5. 메인 달력 + 선택한 날짜 상세 패널
+   ========================================================================== */
+.cal-wrap{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 24px 50px -36px rgba(53,24,104,.38);overflow:hidden;
+  scroll-margin-top:calc(var(--header-h) + var(--utility-h) + 10px);
+}
+.cal-head{display:flex;align-items:center;gap:8px;padding:12px 12px;border-bottom:1px solid var(--line-soft);background:var(--surface-head)}
+@media (min-width:768px){ .cal-head{padding:16px 22px;gap:10px} }
+.cal-nav{
+  display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;
+  border:1px solid var(--line-input);border-radius:999px;background:var(--surface);color:var(--ink-2);
+  font-size:20px;line-height:1;cursor:pointer;font-family:inherit;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.cal-nav:hover:not(:disabled){border-color:var(--purple);color:var(--accent-ink);background:var(--purple-soft)}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-title{margin:0;flex:1;text-align:center;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+@media (min-width:768px){ .cal-title{font-size:23px} }
+.cal-today{
+  flex:0 0 auto;height:34px;padding:0 13px;border:1px solid var(--line-input);border-radius:999px;background:var(--surface);
+  color:var(--ink-2);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.cal-today:hover{border-color:var(--purple);color:var(--accent-ink);background:var(--purple-soft)}
+.cal-body{display:grid;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1024px){ .cal-body{grid-template-columns:minmax(0,1fr) 372px} }
+.cal-grid{padding:10px 8px 14px;min-width:0}
+@media (min-width:768px){ .cal-grid{padding:16px 20px 20px} }
+.cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+@media (min-width:768px){ .cal-week,.cal-days{gap:6px} }
+.cal-week div{padding:2px 0 6px;text-align:center;font-size:11.5px;font-weight:800;color:var(--muted)}
+.cal-week div:first-child{color:var(--sun-text)}
+.cal-week div:last-child{color:var(--sat-text)}
+@media (min-width:768px){ .cal-week div{font-size:13px} }
+.cal-day{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;
+  min-height:56px;padding:5px 4px 5px;border:1px solid var(--line-soft);border-radius:11px;background:var(--surface);
+  cursor:pointer;text-align:left;font-family:inherit;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+@media (min-width:768px){ .cal-day{min-height:84px;padding:8px 8px 7px;gap:4px;border-radius:12px} }
+.cal-day:hover{border-color:var(--day-hover-border);background:var(--surface-hover)}
+.cal-day.empty{border-color:transparent;background:transparent;cursor:default;pointer-events:none}
+.cal-day.noev{background:var(--surface-subtle)}
+.cal-day .d{font-size:12.5px;font-weight:800;color:var(--ink-2);line-height:1.2}
+@media (min-width:768px){ .cal-day .d{font-size:14.5px} }
+.cal-day.sun .d{color:var(--sun-text)}
+.cal-day.sat .d{color:var(--sat-text)}
+.cal-day.holiday .d{color:var(--holiday-ink)}
+.cal-day.is-today{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple) inset}
+.cal-day.is-today .d{color:var(--accent-ink)}
+.cal-day.is-today .d::after{content:"오늘";display:inline-block;margin-left:3px;font-size:8.5px;font-weight:800;color:var(--accent-ink);vertical-align:1px}
+@media (min-width:768px){ .cal-day.is-today .d::after{font-size:10px} }
+.cal-day.is-sel{background:var(--purple-soft);border-color:var(--purple);box-shadow:0 0 0 1px var(--purple) inset}
+.cal-day.is-sel .d{color:var(--accent-ink)}
+.cal-day .chips{display:flex;flex-wrap:wrap;gap:2px;width:100%;align-content:flex-start}
+.cal-chip{
+  display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:1px 5px;border-radius:5px;font-size:9.5px;line-height:1.6;font-weight:700;
+}
+@media (min-width:768px){ .cal-chip{font-size:10.5px;padding:1px 6px} }
+@media (min-width:640px){ .cal-chip.cal-chip-extra{display:none} }
+/* 카테고리별 색 — 연한 배경 + 진한 글씨 */
+.cal-chip.k-class{background:var(--chip-class-bg);color:var(--chip-class-ink)}
+.cal-chip.k-special{background:var(--chip-special-bg);color:var(--chip-special-ink)}
+.cal-chip.k-exam{background:var(--chip-exam-bg);color:var(--chip-exam-ink)}
+.cal-chip.k-event{background:var(--chip-event-bg);color:var(--chip-event-ink)}
+.cal-chip.k-consult{background:var(--chip-consult-bg);color:var(--chip-consult-ink)}
+.cal-chip.k-off{background:var(--chip-off-bg);color:var(--chip-off-ink)}
+.cal-chip.k-holiday{background:var(--chip-holiday-bg);color:var(--chip-holiday-ink)}
+/* 모바일에서는 칩을 카테고리 색 점으로 */
+@media (max-width:639px){
+  .cal-day .chips{gap:3px;justify-content:center;padding-top:1px}
+  .cal-chip{width:7.5px;height:7.5px;min-width:7.5px;flex:0 0 7.5px;padding:0;border-radius:50%;font-size:0;line-height:0;box-shadow:0 0 0 1px rgba(255,255,255,.8)}
+  .cal-chip.k-class{background:var(--cat-class)}
+  .cal-chip.k-special{background:var(--cat-special)}
+  .cal-chip.k-exam{background:var(--cat-exam)}
+  .cal-chip.k-event{background:var(--cat-event)}
+  .cal-chip.k-consult{background:var(--cat-consult)}
+  .cal-chip.k-off{background:var(--cat-off)}
+  .cal-chip.k-holiday{background:var(--cat-holiday)}
+}
+
+.cal-detail{border-top:1px solid var(--line-soft);padding:16px 16px 20px;background:var(--surface-detail);min-width:0}
+@media (min-width:1024px){ .cal-detail{border-top:0;border-left:1px solid var(--line-soft);padding:22px 22px 24px} }
+.cal-d-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px}
+.cal-d-date{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+@media (min-width:768px){ .cal-d-date{font-size:23px} }
+.cal-d-wd{font-size:13px;font-weight:700;color:var(--accent-ink)}
+.cal-d-wd.is-holiday{color:var(--holiday-ink)}
+.cal-ev{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cal-ev-item{
+  padding:13px 14px 14px;border:1px solid var(--ev-border);border-radius:14px;background:var(--surface);
+  box-shadow:0 10px 22px -22px rgba(53,24,104,.35);
+}
+.cal-ev-item.k-holiday{background:var(--ev-holiday-bg);border-color:var(--ev-holiday-border);box-shadow:none}
+.cal-ev-item.k-off{background:var(--ev-off-bg);border-color:var(--ev-off-border);box-shadow:none}
+.cal-ev-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.cal-ev-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10.5px;line-height:1.55;font-weight:800;letter-spacing:.01em}
+.cal-ev-badge.k-class{background:var(--chip-class-bg);color:var(--chip-class-ink)}
+.cal-ev-badge.k-special{background:var(--chip-special-bg);color:var(--chip-special-ink)}
+.cal-ev-badge.k-exam{background:var(--chip-exam-bg);color:var(--chip-exam-ink)}
+.cal-ev-badge.k-event{background:var(--chip-event-bg);color:var(--chip-event-ink)}
+.cal-ev-badge.k-consult{background:var(--chip-consult-bg);color:var(--chip-consult-ink)}
+.cal-ev-badge.k-off{background:var(--chip-off-bg);color:var(--chip-off-ink)}
+.cal-ev-badge.k-holiday{background:var(--chip-holiday-bg);color:var(--chip-holiday-ink)}
+.cal-ev-time{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.cal-ev-time svg{width:12px;height:12px;color:var(--accent-ink);flex-shrink:0}
+.cal-ev-item h4{margin:7px 0 0;font-size:15px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.cal-ev-item p{margin:4px 0 0;font-size:12.5px;line-height:1.68;font-weight:500;color:var(--ink-2);word-break:keep-all}
+.cal-ev-items{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.cal-ev-items li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;line-height:1.55;padding:5px 0;border-top:1px dashed var(--line)}
+.cal-ev-items li:first-child{border-top:1px solid var(--line)}
+.cal-ev-items .nm{font-weight:700;color:var(--ink-2);white-space:nowrap}
+.cal-ev-items .sub{color:var(--muted);font-weight:500;text-align:right}
+.cal-ev-link{
+  display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:7px 12px;border-radius:999px;
+  background:var(--purple-soft);color:var(--accent-ink);font-size:12px;font-weight:800;
+  transition:background .2s,color .2s;
+}
+.cal-ev-link:hover{background:var(--purple);color:#fff}
+.cal-ev-link svg{width:12px;height:12px}
+.cal-empty{margin:0;font-size:13px;line-height:1.7;color:var(--muted);padding:13px 14px;border:1px dashed var(--dash-border);border-radius:14px;background:var(--surface)}
+.cal-note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--warm);font-size:12px;line-height:1.6;color:var(--warm-ink);word-break:keep-all}
+.cal-note[hidden]{display:none}
+.cal-footnote{margin:12px 4px 0;font-size:11.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+@media (min-width:768px){ .cal-footnote{font-size:12px;margin-top:14px} }
+
+/* ==========================================================================
+   6. 하단 — 카테고리 범례 · 공유(링크 복사 + Web Share) · 바로가기
+   ========================================================================== */
+.share-sec{background:var(--surface);border-top:1px solid var(--line);padding:24px 0 30px}
+@media (min-width:768px){ .share-sec{padding:34px 0 44px} }
+.share-card{
+  background:var(--share-bg);
+  border:1px solid var(--line);border-radius:22px;padding:18px 16px;
+}
+@media (min-width:768px){ .share-card{padding:24px 28px} }
+.share-title{
+  margin:0 0 12px;text-align:center;font-size:12px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+.cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:12px;font-weight:700;color:var(--ink-2)}
+@media (min-width:768px){ .cal-legend{font-size:13px;gap:9px 20px} }
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.cal-legend i{width:11px;height:11px;border-radius:3.5px;display:inline-block}
+.cal-legend i.k-class{background:var(--cat-class)}
+.cal-legend i.k-special{background:var(--cat-special)}
+.cal-legend i.k-exam{background:var(--cat-exam)}
+.cal-legend i.k-event{background:var(--cat-event)}
+.cal-legend i.k-consult{background:var(--cat-consult)}
+.cal-legend i.k-off{background:var(--cat-off)}
+.cal-legend i.k-holiday{background:var(--cat-holiday)}
+.cal-up-dot.k-class{background:var(--cat-class)}
+.cal-up-dot.k-special{background:var(--cat-special)}
+.cal-up-dot.k-exam{background:var(--cat-exam)}
+.cal-up-dot.k-event{background:var(--cat-event)}
+.cal-up-dot.k-consult{background:var(--cat-consult)}
+.cal-up-dot.k-off{background:var(--cat-off)}
+.cal-up-dot.k-holiday{background:var(--cat-holiday)}
+.cal-actions{display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:8px;margin-top:16px}
+@media (min-width:768px){ .cal-actions{margin-top:20px;gap:10px} }
+@media (max-width:767px){
+  .cal-actions .cal-act{padding:12px 14px;font-size:12.5px;white-space:nowrap}
+  .cal-actions .cal-act.is-main{flex:1 1 auto;min-width:0}
+  .cal-actions .cal-act:not(.is-main){flex:0 0 auto}
+}
+@media (max-width:359px){
+  .cal-actions .cal-act{padding:11px 9px;font-size:11.5px;gap:4px}
+}
+.cal-act{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:12px 20px;
+  border-radius:999px;border:1.5px solid var(--line-input);background:var(--surface);color:var(--ink-2);
+  font-family:inherit;font-size:13px;line-height:1.3;font-weight:700;cursor:pointer;
+  transition:border-color .2s,color .2s,background .2s,transform .2s,box-shadow .2s;
+}
+@media (min-width:768px){ .cal-act{font-size:14px;padding:13px 24px} }
+.cal-act:hover{border-color:var(--purple);color:var(--accent-ink);background:var(--purple-soft);transform:translateY(-2px);box-shadow:0 14px 22px -18px rgba(105,51,171,.6)}
+.cal-act.is-main{background:var(--purple);border-color:var(--purple);color:#fff}
+.cal-act.is-main:hover{background:var(--purple-dark);border-color:var(--purple-dark);color:#fff}
+.cal-act[hidden]{display:none}
+.cal-act svg{width:15px;height:15px;flex-shrink:0}
+.cal-share-note{margin:10px 0 0;text-align:center;font-size:12px;line-height:1.65;color:var(--muted);word-break:keep-all}
+.cal-share-note strong{font-weight:800;color:var(--ink)}
+.cal-toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;max-width:calc(100% - 32px);
+  padding:11px 18px;border-radius:999px;background:var(--toast-bg);color:#fff;font-size:13px;
+  font-weight:700;line-height:1.4;text-align:center;box-shadow:0 14px 28px -14px rgba(34,26,49,.7);
+  animation:calToastIn .2s ease-out;
+}
+.cal-toast[hidden]{display:none}
+@keyframes calToastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* 선생님 · 프로그램 요약 섹션 */
+.tp-sec{padding:26px 0 4px}
+@media (min-width:768px){ .tp-sec{padding:36px 0 6px} }
+.tp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tp-eyebrow{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent-ink);text-transform:uppercase}
+.tp-title{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+@media (min-width:768px){ .tp-title{font-size:26px} }
+.tp-sub{margin:4px 0 0;font-size:13px;color:var(--muted);font-weight:600}
+.tp-more{font-size:13px;font-weight:800;color:var(--accent-ink);border:1.5px solid var(--accent-border);background:var(--surface);border-radius:999px;padding:9px 16px;white-space:nowrap;transition:background .2s,border-color .2s}
+.tp-more:hover{background:var(--purple-soft);border-color:var(--purple)}
+.tp-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:820px){ .tp-grid{grid-template-columns:1fr 1fr 1.15fr} }
+.tp-card{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line-input);border-radius:18px;padding:16px 16px 14px;box-shadow:0 14px 28px -24px rgba(53,24,104,.5)}
+.tp-avatar{flex:0 0 44px;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;font-style:italic;background:var(--purple-soft);color:var(--accent-ink);border:1px solid var(--accent-border)}
+.tp-role{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#fff;background:var(--purple);border-radius:999px;padding:2px 9px}
+.tp-name{margin:5px 0 0;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.tp-desc{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.tp-card-prog{flex-direction:column;gap:6px;background:var(--hero-bg);border-color:var(--accent-border)}
+.tp-badge{display:inline-block;font-size:10.5px;font-weight:800;color:var(--accent-ink);background:var(--surface);border:1px solid var(--accent-border);border-radius:999px;padding:3px 10px}
+.links{margin-top:26px}
+@media (min-width:768px){ .links{margin-top:36px} }
+.links-title{margin:0 0 12px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.links-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+@media (min-width:768px){ .links-grid{gap:10px} }
+.cal-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:11px 18px;
+  border-radius:999px;border:1.5px solid var(--line-input);background:var(--surface);color:var(--ink-2);
+  font-size:13px;line-height:1.3;font-weight:700;
+  transition:border-color .2s,color .2s,background .2s,transform .2s,box-shadow .2s;
+}
+@media (min-width:768px){ .cal-link{font-size:14px;padding:12px 22px} }
+.cal-link:hover{border-color:var(--purple);color:var(--accent-ink);background:var(--purple-soft);transform:translateY(-2px);box-shadow:0 14px 22px -18px rgba(105,51,171,.6)}
+.cal-link.is-accent{background:var(--purple);border-color:var(--purple);color:#fff}
+.cal-link.is-accent:hover{background:var(--purple-dark);border-color:var(--purple-dark);color:#fff}
+.cal-link svg{width:15px;height:15px;flex-shrink:0}
+.cal-link .sub{font-size:11px;font-weight:600;opacity:.72}
+
+/* ==========================================================================
+   7. Contact Us 푸터
+   ========================================================================== */
+.site-footer{background:var(--footer-bg);color:#D9D0EA;padding:30px 0 24px}
+@media (min-width:768px){ .site-footer{padding:44px 0 26px} }
+.footer-grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media (min-width:640px) and (max-width:899px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px 28px}
+  .footer-grid > div:last-child{grid-column:1 / -1}
+}
+@media (min-width:900px){ .footer-grid{grid-template-columns:1.05fr 1fr 1.35fr;gap:34px} }
+.f-brand img{height:52px;width:auto;display:block;border-radius:10px;background:#fff}
+.f-slogan{margin:12px 0 0;font-size:13px;line-height:1.7;color:#CBBFE2;font-weight:500;word-break:keep-all}
+.f-head{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.12em;color:#B9A6DC}
+.f-tel{display:inline-flex;align-items:center;gap:7px;font-size:20px;font-weight:800;color:#fff;letter-spacing:.01em}
+.f-tel:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.f-tel svg{width:18px;height:18px;color:#B9A6DC}
+.f-line{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:#CBBFE2;word-break:keep-all}
+.f-tel{word-break:keep-all}
+.f-line a{color:#E6DDF5;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(230,221,245,.45)}
+.f-line a:hover{color:#fff}
+.f-profile{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.6;color:#CBBFE2;word-break:keep-all}
+.f-profile li{display:flex;gap:7px;align-items:flex-start}
+.f-profile li::before{content:"";flex:0 0 5px;width:5px;height:5px;margin-top:7px;border-radius:50%;background:#8A6DC0}
+.f-label{color:#B9A6DC;font-weight:700}
+.f-note{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#CBBFE2;word-break:keep-all}
+/* 로그인 진입 동선 */
+.util-login{color:var(--accent-ink);font-weight:700}
+.mobile-login .sub{font-size:11px;font-weight:600;color:var(--muted);margin-left:auto;margin-right:6px}
+.footer-bottom .f-login a{color:#E6DDF5;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(230,221,245,.45)}
+.footer-bottom .f-login a:hover{color:#fff}
+.footer-bottom{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin-top:26px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;color:#9C8FB8;
+}
+
+/* ==========================================================================
+   8. 테마 토글 · 모바일 하단 고정 탭 바 (<= 768px)
+   ========================================================================== */
+.theme-toggle{cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.theme-toggle:hover{border-color:var(--purple);background:var(--surface);transform:translateY(-2px)}
+.theme-toggle .ic-sun{display:none}
+.theme-toggle[data-dark="true"] .ic-moon{display:none}
+.theme-toggle[data-dark="true"] .ic-sun{display:inline-block}
+
+.bottom-nav{display:none}
+@media (max-width:768px){
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    background:var(--nav-bg);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line-input);
+    padding-bottom:env(safe-area-inset-bottom);
+    box-shadow:0 -10px 24px -18px rgba(34,16,66,.45);
+  }
+  .bn-item{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:58px;padding:7px 2px 8px;margin:0;border:0;background:transparent;
+    color:var(--nav-ink);font-family:inherit;font-size:10.5px;line-height:1.2;font-weight:700;
+    letter-spacing:-.02em;text-align:center;text-decoration:none;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:color .15s;
+  }
+  .bn-item svg{width:22px;height:22px;flex-shrink:0}
+  .bn-item:active{color:var(--accent-ink)}
+  .bn-item.bn-tel{color:var(--accent-ink)}
+  body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .cal-toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media (min-width:769px){ .bottom-nav{display:none} }
+@media print{
+  .site-header,.mobile-menu,.cal-actions,.cal-share-note,.links,.cal-toast,.hero-share,.theme-toggle,.menu-toggle,.bottom-nav{display:none!important}
+  body{padding-top:0;padding-bottom:0}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- =========================================================================
+     머리글
+     ========================================================================= -->
+<header class="site-header">
+  <div class="utility">
+    <div class="utility-inner">
+      <div class="utility-group">
+        <span>서울대입구역 초중등 영어 전문학원</span>
+        <span class="utility-sep" aria-hidden="true"></span>
+        <span>상담 및 컨설팅(예약제)</span>
+      </div>
+      <div class="utility-group">
+        <a class="util-login" href="timetable/?mode=teacher">👩‍🏫 강사 로그인</a>
+        <span class="utility-sep" aria-hidden="true"></span>
+        <a class="util-login" href="timetable/?mode=admin">👑 관리자 로그인</a>
+        <span class="utility-sep" aria-hidden="true"></span>
+        <a href="https://www.instagram.com/sowilli05" target="_blank" rel="noopener noreferrer">인스타그램 @sowilli05 ↗</a>
+        <span class="utility-sep" aria-hidden="true"></span>
+        <a href="tel:02-875-5756">📞 02-875-5756</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-bar">
+    <div class="main-bar-inner container">
+      <a class="brand" href="#top" aria-label="쏘윌아이영어학원 캘린더 맨 위로">
+        <img src="data:image/png;base64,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" alt="쏘윌아이영어학원 로고 — So will ELITE ENGLISH EDUCATION" width="421" height="171">
+      </a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a class="nav-link" href="teachers/">선생님 소개</a>
+        <a class="nav-link" href="admission/" target="_blank" rel="noopener noreferrer">입학원서</a>
+        <a class="nav-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf2rFqV-fZWLh4_eHGMK6cXXDwmBJGc6jm12jIEJsMyJShFWw/viewform" target="_blank" rel="noopener noreferrer">겨울특강 신청</a>
+        <a class="nav-link" href="https://m.blog.naver.com/sowilli_english" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+        <a class="nav-link" href="https://sowilliedu.imweb.me/" target="_blank" rel="noopener noreferrer">교재몰</a>
+        <a class="nav-tel" href="tel:02-875-5756" aria-label="전화 02-875-5756">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          02-875-5756
+        </a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-inner">
+      <a class="mobile-link" href="teachers/">👩‍🏫 선생님 소개 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <a class="mobile-link" href="admission/" target="_blank" rel="noopener noreferrer">입학원서 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <a class="mobile-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf2rFqV-fZWLh4_eHGMK6cXXDwmBJGc6jm12jIEJsMyJShFWw/viewform" target="_blank" rel="noopener noreferrer">겨울특강 신청 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <a class="mobile-link" href="https://m.blog.naver.com/sowilli_english" target="_blank" rel="noopener noreferrer">네이버 블로그 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <a class="mobile-link" href="https://sowilliedu.imweb.me/" target="_blank" rel="noopener noreferrer">교재몰 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <a class="mobile-link mobile-login" href="timetable/?mode=teacher">👩‍🏫 강사 로그인 <span class="sub">반별 숙제·Class Report</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <a class="mobile-link mobile-login" href="timetable/?mode=admin">👑 관리자 로그인 <span class="sub">급여·전체 관리</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <a class="mobile-link mobile-tel" href="tel:02-875-5756">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        전화 02-875-5756
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- =========================================================================
+     히어로
+     ========================================================================= -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="container">
+    <p class="eyebrow">So will Calendar</p>
+    <h1 id="heroTitle">쏘윌아이 <em>캘린더</em></h1>
+    <p class="hero-lead">겨울특강부터 신학기 개강까지, <strong>쏘윌아이영어학원</strong>의 학원 일정을 한눈에 확인하세요.</p>
+    <div class="hero-info">
+      <span class="hero-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        최종 업데이트 <b id="calUpdated">2026-12-25</b>
+      </span>
+      <button type="button" class="hero-pill hero-share" data-share-copy>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        캘린더 공유 링크 복사
+      </button>
+      <button type="button" class="hero-pill theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" data-dark="false">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span id="themeToggleLabel">다크 모드</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <noscript>
+    <div class="container" style="padding-top:16px">
+      <p style="margin:0;padding:12px 14px;border-radius:12px;background:#FFF7EC;border:1px solid #F1DFC2;font-size:13px;line-height:1.6;color:#8A5A12">
+        달력과 일정은 자바스크립트로 표시됩니다. 브라우저에서 자바스크립트를 켜 주세요. 문의: 02-875-5756
+      </p>
+    </div>
+  </noscript>
+  <!-- =======================================================================
+       다가오는 일정 + 메인 달력 + 선택한 날짜 상세 패널
+       ======================================================================= -->
+  <section class="cal-sec" aria-label="학원 일정 달력">
+    <div class="container">
+
+      <div class="cal-up" aria-labelledby="calUpTitle">
+        <div class="cal-up-head">
+          <h2 class="cal-up-title" id="calUpTitle">다가오는 일정</h2>
+          <span class="cal-up-sub">날짜를 누르면 달력에서 바로 확인</span>
+        </div>
+        <div class="cal-up-list" id="calUpcomingList"></div>
+      </div>
+
+      <div class="cal-wrap">
+        <div class="cal-head">
+          <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
+          <h2 class="cal-title" id="calTitle" aria-live="polite">2026년 12월</h2>
+          <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
+          <button type="button" class="cal-today" id="calToday">오늘</button>
+        </div>
+
+        <div class="cal-body">
+          <div class="cal-grid">
+            <div class="cal-week" aria-hidden="true">
+              <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+            </div>
+            <div class="cal-days" id="calDays"></div>
+          </div>
+
+          <aside class="cal-detail" aria-label="선택한 날짜의 상세 일정" aria-live="polite">
+            <div class="cal-d-head">
+              <span class="cal-d-date" id="calDate">이 달의 일정</span>
+              <span class="cal-d-wd" id="calWd"></span>
+            </div>
+            <ul class="cal-ev" id="calEv"></ul>
+            <p class="cal-note" id="calNote" hidden></p>
+          </aside>
+        </div>
+      </div>
+
+      <p class="cal-footnote">
+        ※ 2027년 설 연휴(2월 6일~8일)와 대체공휴일(2월 9일)은 우주항공청 「2027년 월력요항」(2026. 6. 29. 발표) 기준입니다.
+        학원 일정은 사정에 따라 변경될 수 있으니, 자세한 내용은 학원(02-875-5756)으로 문의해 주세요.
+      </p>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       선생님 · 프로그램 소개 (요약)
+       ======================================================================= -->
+  <section class="tp-sec" aria-labelledby="tpTitle">
+    <div class="container">
+      <div class="tp-head">
+        <div>
+          <p class="tp-eyebrow">Teachers &amp; Programs</p>
+          <h2 class="tp-title" id="tpTitle">선생님 · 프로그램</h2>
+          <p class="tp-sub">그룹수업과 개별 튜터링을 함께 운영합니다.</p>
+        </div>
+        <a class="tp-more" href="teachers/">선생님 소개 자세히 보기 →</a>
+      </div>
+      <div class="tp-grid">
+        <article class="tp-card">
+          <div class="tp-avatar" aria-hidden="true">S</div>
+          <div>
+            <span class="tp-role">원장</span>
+            <h3 class="tp-name">Stella 원장</h3>
+            <p class="tp-desc">이화여대 우등 졸업 · 미국 교과과정 전공 석사(MEd) · EBSlang · EBSe 초·중·성인 영어 강의 · 미국 현지 교사 · 25년 영어교육 경력 · 2,000명 이상 지도 · TESOL · Writing 지도자 자격 · TOSEL 성적 우수기관 표창 · 『나도 영작 천재』 6권 집필</p>
+          </div>
+        </article>
+        <article class="tp-card">
+          <div class="tp-avatar" aria-hidden="true">C</div>
+          <div>
+            <span class="tp-role">부원장</span>
+            <h3 class="tp-name">Clara 부원장</h3>
+            <p class="tp-desc">정교사 2급(심리학) · 청소년상담 1·2급 · TESOL(중앙대 조기영어학과) · 도서출판 마음토닥 · 화상영어 샤온잉글리쉬 · 『와우파닉스』 외 도서 집필 · 영작천재 공동집필</p>
+          </div>
+        </article>
+        <article class="tp-card tp-card-prog">
+          <span class="tp-badge">진행 중인 프로그램</span>
+          <h3 class="tp-name">그룹수업 + 개별 튜터링</h3>
+          <p class="tp-desc">또래와 함께하는 정규 그룹수업과, 학생 한 명의 수준·목표에 맞춘 1:1 개별 튜터링을 함께 운영합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       하단 — 카테고리 범례 · 공유 · 바로가기
+       ======================================================================= -->
+  <section class="share-sec" aria-labelledby="shareTitle">
+    <div class="container">
+      <div class="share-card">
+        <h2 class="share-title" id="shareTitle">일정 구분</h2>
+        <div class="cal-legend" aria-label="일정 카테고리 범례">
+          <span><i class="k-class" aria-hidden="true"></i>수업</span>
+          <span><i class="k-special" aria-hidden="true"></i>특강</span>
+          <span><i class="k-exam" aria-hidden="true"></i>시험</span>
+          <span><i class="k-event" aria-hidden="true"></i>행사</span>
+          <span><i class="k-consult" aria-hidden="true"></i>상담</span>
+          <span><i class="k-off" aria-hidden="true"></i>휴강·휴무</span>
+          <span><i class="k-holiday" aria-hidden="true"></i>공휴일</span>
+        </div>
+        <div class="cal-actions">
+          <button type="button" class="cal-act is-main" data-share-copy>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            캘린더 공유 링크 복사
+          </button>
+          <button type="button" class="cal-act" id="calShareNative">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            공유하기
+          </button>
+        </div>
+        <p class="cal-share-note">복사한 주소를 카카오톡 대화창에 붙여넣으면 <strong>쏘윌아이 캘린더</strong>가 공유됩니다.</p>
+      </div>
+
+      <nav class="links" aria-label="쏘윌아이영어학원 바로가기">
+        <h2 class="links-title">쏘윌아이영어학원 더 둘러보기</h2>
+        <div class="links-grid">
+          <a class="cal-link" href="teachers/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            선생님 · 프로그램 <span class="sub">그룹수업 · 개별 튜터링</span>
+          </a>
+          <a class="cal-link" href="admission/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+            입학원서
+          </a>
+          <a class="cal-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf2rFqV-fZWLh4_eHGMK6cXXDwmBJGc6jm12jIEJsMyJShFWw/viewform" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/><path d="M9.5 3.5L12 5.5l2.5-2M9.5 20.5L12 18.5l2.5 2"/></svg>
+            겨울특강 신청
+          </a>
+          <a class="cal-link" href="https://m.blog.naver.com/sowilli_english" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
+            네이버 블로그
+          </a>
+          <a class="cal-link" href="https://sowilliedu.imweb.me/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            교재몰
+          </a>
+          <a class="cal-link" href="timetable/?mode=teacher" title="강사 로그인 — 반별 숙제·Class Report">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            강사 로그인 <span class="sub">반별 숙제·Class Report</span>
+          </a>
+          <a class="cal-link" href="timetable/?mode=admin" title="관리자 로그인 — 급여·전체 관리">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            관리자 로그인 <span class="sub">급여·전체 관리</span>
+          </a>
+          <a class="cal-link is-accent" href="tel:02-875-5756" aria-label="상담 전화 02-875-5756">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            상담 전화
+          </a>
+        </div>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<!-- =========================================================================
+     Contact Us 푸터
+     ========================================================================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <img src="data:image/png;base64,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" alt="쏘윌아이영어학원 로고" width="421" height="171">
+        <p class="f-slogan">서울대입구역 초중등 영어 전문학원<br>So will ELITE ENGLISH EDUCATION</p>
+      </div>
+
+      <div>
+        <h3 class="f-head">Contact Us</h3>
+        <a class="f-tel" href="tel:02-875-5756">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          02-875-5756
+        </a>
+        <p class="f-line">서울특별시 관악구 관악로 287 401호<br>(서울대입구역)</p>
+        <p class="f-line"><a href="https://www.instagram.com/sowilli05" target="_blank" rel="noopener noreferrer">인스타그램 @sowilli05</a> · <a href="https://m.blog.naver.com/sowilli_english" target="_blank" rel="noopener noreferrer">네이버 블로그</a></p>
+      </div>
+
+      <div>
+        <h3 class="f-head">Academy Info</h3>
+        <p class="f-note" style="margin-top:0">초중등 영어 전문학원 · 토셀 성적 우수 표창 · 상담 및 컨설팅(예약제)</p>
+        <h3 class="f-head" style="margin-top:16px">원장 Stella</h3>
+        <ul class="f-profile">
+          <li>이화여대 우등 졸업 · 미국 교과과정 전공 석사(MEd)</li>
+          <li>EBSlang · EBSe 초·중·성인 영어 강의</li>
+          <li>미국 현지 교사 · 사립학교 및 어학원 강의 다수</li>
+          <li>25년 영어교육 경력 · 2,000명 이상 직접 지도</li>
+          <li>TESOL · Writing 지도자 자격</li>
+          <li>TOSEL 성적 우수기관 표창 · 초·중등 문법·영작·서술형 지도</li>
+          <li>자체 영작 교재 『나도 영작 천재』 6권 기획·집필</li>
+        </ul>
+        <h3 class="f-head" style="margin-top:14px">부원장 Clara</h3>
+        <ul class="f-profile">
+          <li>정교사 2급(심리학) · 청소년상담 1·2급 · TESOL(중앙대 조기영어학과)</li>
+          <li>도서출판 마음토닥 · 화상영어 샤온잉글리쉬</li>
+          <li>『와우파닉스』 외 도서 집필 · 영작천재 공동집필</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 쏘윌아이영어학원 So will ELITE ENGLISH EDUCATION</span>
+      <span class="f-login"><a href="timetable/?mode=teacher">강사 로그인</a> · <a href="timetable/?mode=admin">관리자 로그인</a></span>
+      <span>서울특별시 관악구 관악로 287 401호 · 02-875-5756</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 탭 바 (<= 768px) -->
+<nav class="bottom-nav" aria-label="빠른 이동">
+  <button type="button" class="bn-item" id="bnCalendar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>캘린더</span>
+  </button>
+  <a class="bn-item" href="https://docs.google.com/forms/d/e/1FAIpQLSf2rFqV-fZWLh4_eHGMK6cXXDwmBJGc6jm12jIEJsMyJShFWw/viewform" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/><path d="M9.5 3.5L12 5.5l2.5-2M9.5 20.5L12 18.5l2.5 2"/></svg>
+    <span>겨울특강</span>
+  </a>
+  <a class="bn-item" href="admission/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+    <span>입학원서</span>
+  </a>
+  <a class="bn-item" href="https://m.blog.naver.com/sowilli_english" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
+    <span>블로그</span>
+  </a>
+  <a class="bn-item bn-tel" href="tel:02-875-5756">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>상담문의</span>
+  </a>
+</nav>
+
+<div class="cal-toast" id="calToast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* ==========================================================================
+   1) 일정 데이터 — 일정 추가·수정은 이 배열(EVENTS)만 고치면 됩니다.
+   --------------------------------------------------------------------------
+   · date  : "YYYY-MM-DD"
+   · cat   : class(수업) · special(특강) · exam(시험) · event(행사)
+             · consult(상담) · off(휴강·휴무) · holiday(공휴일)
+   · title : 상세 패널에 보일 제목
+   · short : 달력 칸·다가오는 일정에 보일 짧은 이름
+   · time  : (선택) "11:00~13:00 (120분)"
+   · desc  : (선택) 설명
+   · items : (선택) [{ name:"...", sub:"..." }]  줄 목록
+   · link  : (선택) 버튼으로 열 링크 주소 / linkLabel: 버튼 문구
+   ========================================================================== */
+const FORM_WINTER = "https://docs.google.com/forms/d/e/1FAIpQLSf2rFqV-fZWLh4_eHGMK6cXXDwmBJGc6jm12jIEJsMyJShFWw/viewform";
+
+const EVENTS = [
+  /* ── 2026년 12월 ─────────────────────────────────────────────── */
+  { date: "2026-12-25", cat: "holiday", title: "성탄절", short: "성탄절",
+    desc: "성탄절(기독탄신일) 법정 공휴일입니다." },
+
+  /* ── 2027년 1월 ─────────────────────────────────────────────── */
+  { date: "2027-01-01", cat: "holiday", title: "신정", short: "신정",
+    desc: "1월 1일 신정, 법정 공휴일입니다." },
+
+  /* 2027 겨울특강 · 초등부 '나 혼자 외운다' — 4회 (화·목) */
+  { date: "2027-01-12", cat: "special", title: "겨울특강 초등부 '나 혼자 외운다'", short: "초등 특강", time: "11:30~13:00 (90분)",
+    desc: "초1~초6 · 4회 · 120,000원(교재비 별도) · 개인 스마트기기 준비 · 신청 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-14", cat: "special", title: "겨울특강 초등부 '나 혼자 외운다'", short: "초등 특강", time: "11:30~13:00 (90분)",
+    desc: "초1~초6 · 4회 · 120,000원(교재비 별도) · 개인 스마트기기 준비 · 신청 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-19", cat: "special", title: "겨울특강 초등부 '나 혼자 외운다'", short: "초등 특강", time: "11:30~13:00 (90분)",
+    desc: "초1~초6 · 4회 · 120,000원(교재비 별도) · 개인 스마트기기 준비 · 신청 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-21", cat: "special", title: "겨울특강 초등부 '나 혼자 외운다'", short: "초등 특강", time: "11:30~13:00 (90분)",
+    desc: "초1~초6 · 4회 · 120,000원(교재비 별도) · 개인 스마트기기 준비 · 신청 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+
+  /* 2027 겨울특강 · WINTER SCHOOL 중등 A·B — 10회 (1/12~2/18, 화·목) */
+  { date: "2027-01-12", cat: "special", title: "겨울특강 WINTER SCHOOL · 중등 A·B", short: "중등 특강", time: "11:00~13:00 (120분)",
+    desc: "A. Grammar Master(중등 문법 완전정복) · B. Grammar Breakthrough(고난도 문법 끝장내기) — 10회 300,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-14", cat: "special", title: "겨울특강 WINTER SCHOOL · 중등 A·B", short: "중등 특강", time: "11:00~13:00 (120분)",
+    desc: "A. Grammar Master(중등 문법 완전정복) · B. Grammar Breakthrough(고난도 문법 끝장내기) — 10회 300,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-19", cat: "special", title: "겨울특강 WINTER SCHOOL · 중등 A·B", short: "중등 특강", time: "11:00~13:00 (120분)",
+    desc: "A. Grammar Master(중등 문법 완전정복) · B. Grammar Breakthrough(고난도 문법 끝장내기) — 10회 300,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-21", cat: "special", title: "겨울특강 WINTER SCHOOL · 중등 A·B", short: "중등 특강", time: "11:00~13:00 (120분)",
+    desc: "A. Grammar Master(중등 문법 완전정복) · B. Grammar Breakthrough(고난도 문법 끝장내기) — 10회 300,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-26", cat: "special", title: "겨울특강 WINTER SCHOOL · 중등 A·B", short: "중등 특강", time: "11:00~13:00 (120분)",
+    desc: "A. Grammar Master(중등 문법 완전정복) · B. Grammar Breakthrough(고난도 문법 끝장내기) — 10회 300,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-28", cat: "special", title: "겨울특강 WINTER SCHOOL · 중등 A·B", short: "중등 특강", time: "11:00~13:00 (120분)",
+    desc: "A. Grammar Master(중등 문법 완전정복) · B. Grammar Breakthrough(고난도 문법 끝장내기) — 10회 300,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-02-02", cat: "special", title: "겨울특강 WINTER SCHOOL · 중등 A·B", short: "중등 특강", time: "11:00~13:00 (120분)",
+    desc: "A. Grammar Master(중등 문법 완전정복) · B. Grammar Breakthrough(고난도 문법 끝장내기) — 10회 300,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-02-04", cat: "special", title: "겨울특강 WINTER SCHOOL · 중등 A·B", short: "중등 특강", time: "11:00~13:00 (120분)",
+    desc: "A. Grammar Master(중등 문법 완전정복) · B. Grammar Breakthrough(고난도 문법 끝장내기) — 10회 300,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-02-16", cat: "special", title: "겨울특강 WINTER SCHOOL · 중등 A·B", short: "중등 특강", time: "11:00~13:00 (120분)",
+    desc: "A. Grammar Master(중등 문법 완전정복) · B. Grammar Breakthrough(고난도 문법 끝장내기) — 10회 300,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-02-18", cat: "special", title: "겨울특강 WINTER SCHOOL · 중등 A·B", short: "중등 특강", time: "11:00~13:00 (120분)",
+    desc: "A. Grammar Master(중등 문법 완전정복) · B. Grammar Breakthrough(고난도 문법 끝장내기) — 10회 300,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+
+  /* 2027 겨울특강 · WINTER SCHOOL 고등 C — 12회 (1/12~2/25, 화·목) */
+  { date: "2027-01-12", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-14", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-19", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-21", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-26", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-01-28", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-02-02", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-02-04", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-02-16", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-02-18", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-02-23", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+  { date: "2027-02-25", cat: "special", title: "겨울특강 WINTER SCHOOL · 고등 C", short: "고등 특강", time: "11:00~13:00 (120분)",
+    desc: "C. High School Prime(고등 영어 한계 돌파 · 고2 모의고사 실전) — 12회 360,000원 · 개별 학습 상담 후 반 배정 · 형제·자매 동반 할인",
+    link: FORM_WINTER, linkLabel: "겨울특강 신청서" },
+
+  /* ── 2027년 2월 — 설 연휴 · 휴강 ─────────────────────────────── */
+  { date: "2027-02-06", cat: "holiday", title: "설날 연휴", short: "설 연휴",
+    desc: "2027년 설 연휴 첫날(설날 전날)입니다. 설 연휴: 2월 6일(토)~8일(월), 설날 2월 7일(일)." },
+  { date: "2027-02-07", cat: "holiday", title: "설날", short: "설날",
+    desc: "2027년 설날(음력 1월 1일)입니다. 설 연휴: 2월 6일(토)~8일(월)." },
+  { date: "2027-02-08", cat: "holiday", title: "설날 연휴", short: "설 연휴",
+    desc: "2027년 설 연휴 마지막 날(설날 다음 날)입니다." },
+  { date: "2027-02-09", cat: "holiday", title: "대체공휴일(설날)", short: "대체공휴일",
+    desc: "설날(2월 7일)이 일요일과 겹쳐 지정된 대체공휴일입니다." },
+  { date: "2027-02-09", cat: "off", title: "겨울특강 휴강", short: "특강 휴강",
+    desc: "겨울특강 휴강일입니다. (2월 9일 화요일 · 대체공휴일)" },
+  { date: "2027-02-11", cat: "off", title: "겨울특강 휴강", short: "특강 휴강",
+    desc: "겨울특강 휴강일입니다. (2월 11일 목요일)" },
+
+  /* ── 2027년 3월 ─────────────────────────────────────────────── */
+  { date: "2027-03-01", cat: "holiday", title: "삼일절", short: "삼일절",
+    desc: "3·1절 법정 공휴일입니다." },
+  { date: "2027-03-02", cat: "class", title: "2027년 3월 신학기 개강 (예정)", short: "신학기 개강",
+    desc: "2027년 3월 신학기 개강이 예정되어 있습니다." }
+];
+
+/* ==========================================================================
+   2) 달력 렌더링 · 날짜 선택 · 다가오는 일정
+   ========================================================================== */
+(function(){
+  'use strict';
+
+  var CATS = {
+    class:   "수업",
+    special: "특강",
+    exam:    "시험",
+    event:   "행사",
+    consult: "상담",
+    off:     "휴강·휴무",
+    holiday: "공휴일"
+  };
+  var WD = ["일","월","화","수","목","금","토"];
+  var DEPLOY_URL = "https://sowilli.github.io/";
+
+  var daysBox = document.getElementById('calDays');
+  if (!daysBox || typeof EVENTS === 'undefined') return;
+
+  /* 날짜별 묶음 */
+  var byDate = {};
+  EVENTS.forEach(function(ev){
+    if (!ev || !ev.date) return;
+    (byDate[ev.date] = byDate[ev.date] || []).push(ev);
+  });
+  Object.keys(byDate).forEach(function(k){
+    byDate[k].sort(function(a, b){
+      var pa = (a.cat === 'holiday' ? 0 : 1), pb = (b.cat === 'holiday' ? 0 : 1);
+      if (pa !== pb) return pa - pb;
+      return String(a.time || '').localeCompare(String(b.time || ''));
+    });
+  });
+  var monthList = Object.keys(byDate).map(function(k){ return k.slice(0, 7); })
+    .filter(function(v, i, arr){ return arr.indexOf(v) === i; }).sort();
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function keyOf(y, m, d){ return y + '-' + pad(m) + '-' + pad(d); }
+  function parseKey(k){ var p = String(k).split('-'); return { y: +p[0], m: +p[1], d: +p[2] }; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+    });
+  }
+  function holidayOf(k){
+    var list = byDate[k] || [];
+    for (var i = 0; i < list.length; i++) if (list[i].cat === 'holiday') return list[i];
+    return null;
+  }
+
+  var now = new Date();
+  var todayKey = keyOf(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  var view = null;
+
+  function monthForToday(){
+    var tk = todayKey.slice(0, 7);
+    if (monthList.indexOf(tk) !== -1) return tk;
+    var before = null, after = null;
+    monthList.forEach(function(k){ if (k <= tk) before = k; else if (!after) after = k; });
+    return before || after || monthList[0];
+  }
+
+  function nearestEvent(ym, preferToday){
+    if (preferToday && todayKey.slice(0, 7) === ym && byDate[todayKey]) return todayKey;
+    var list = Object.keys(byDate).filter(function(k){ return k.slice(0, 7) === ym; }).sort();
+    if (!list.length) return null;
+    for (var i = 0; i < list.length; i++){ if (list[i] >= todayKey) return list[i]; }
+    return list[list.length - 1];
+  }
+
+  /* ---------- 선택한 날짜 상세 패널 ---------- */
+  var CLOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>';
+
+  function evCard(e){
+    var cat = CATS[e.cat] ? e.cat : 'class';
+    var h = '<li class="cal-ev-item k-' + cat + '">';
+    h += '<div class="cal-ev-top">'
+       + '<span class="cal-ev-badge k-' + cat + '">' + esc(CATS[cat]) + '</span>'
+       + (e.time ? '<span class="cal-ev-time">' + CLOCK_SVG + esc(e.time) + '</span>' : '')
+       + '</div>';
+    h += '<h4>' + esc(e.title || '') + '</h4>';
+    if (e.desc) h += '<p>' + esc(e.desc) + '</p>';
+    if (e.items && e.items.length){
+      h += '<ul class="cal-ev-items">' + e.items.map(function(it){
+        return '<li><span class="nm">' + esc(it.name || '') + '</span><span class="sub">' + esc(it.sub || '') + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    if (e.link){
+      h += '<a class="cal-ev-link" href="' + esc(e.link) + '" target="_blank" rel="noopener noreferrer">'
+         + esc(e.linkLabel || '바로가기') + ' ' + ARROW_SVG + '</a>';
+    }
+    h += '</li>';
+    return h;
+  }
+
+  function select(k, opts){
+    opts = opts || {};
+    var cells = daysBox.querySelectorAll('.cal-day[data-date]');
+    for (var i = 0; i < cells.length; i++){
+      var on = cells[i].getAttribute('data-date') === k;
+      cells[i].classList.toggle('is-sel', on);
+      if (cells[i].hasAttribute('aria-pressed')) cells[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    var dateEl = document.getElementById('calDate');
+    var wdEl = document.getElementById('calWd');
+    var listEl = document.getElementById('calEv');
+    var noteEl = document.getElementById('calNote');
+    if (noteEl) noteEl.hidden = true;
+
+    if (!k){
+      dateEl.textContent = '이 달의 일정';
+      wdEl.textContent = '';
+      wdEl.classList.remove('is-holiday');
+      listEl.innerHTML = '<li class="cal-empty">이 달에는 등록된 학사 일정이 없습니다.</li>';
+      return;
+    }
+
+    var p = parseKey(k);
+    var wd = new Date(p.y, p.m - 1, p.d).getDay();
+    var evs = byDate[k] || [];
+    var hol = holidayOf(k);
+    dateEl.textContent = p.m + '월 ' + p.d + '일';
+    wdEl.textContent = WD[wd] + '요일' + (hol ? ' · ' + hol.title : '');
+    wdEl.classList.toggle('is-holiday', !!hol);
+
+    if (opts.updateHash !== false && window.history && history.replaceState){
+      try { history.replaceState(null, '', '#' + k); } catch (err) {}
+    }
+
+    if (!evs.length){
+      listEl.innerHTML = '<li class="cal-empty">이 날은 등록된 학사 일정이 없습니다.</li>';
+      return;
+    }
+    listEl.innerHTML = evs.map(evCard).join('');
+  }
+
+  /* ---------- 한 달 그리기 ---------- */
+  function drawMonth(ym, pick){
+    view = ym;
+    var p = ym.split('-'), y = +p[0], m = +p[1];
+    document.getElementById('calTitle').textContent = y + '년 ' + m + '월';
+
+    var idx = monthList.indexOf(ym);
+    document.getElementById('calPrev').disabled = (idx <= 0);
+    document.getElementById('calNext').disabled = (idx < 0 || idx >= monthList.length - 1);
+
+    var first = new Date(y, m - 1, 1).getDay();
+    var dim = new Date(y, m, 0).getDate();
+    var html = '';
+    for (var i = 0; i < first; i++) html += '<div class="cal-day empty" aria-hidden="true"></div>';
+
+    for (var d = 1; d <= dim; d++){
+      var k = keyOf(y, m, d);
+      var wd = new Date(y, m - 1, d).getDay();
+      var evs = byDate[k] || [];
+      var hol = holidayOf(k);
+      var cls = 'cal-day'
+              + (wd === 0 ? ' sun' : '') + (wd === 6 ? ' sat' : '')
+              + (hol ? ' holiday' : '')
+              + (evs.length ? '' : ' noev')
+              + (k === todayKey ? ' is-today' : '');
+
+      var chipMax = 3;
+      var chips = '';
+      evs.forEach(function(e, n){
+        var cat = CATS[e.cat] ? e.cat : 'class';
+        chips += '<span class="cal-chip k-' + cat + (n >= chipMax ? ' cal-chip-extra' : '') + '">'
+               + esc(e.short || e.title || CATS[cat]) + '</span>';
+      });
+
+      var aria = m + '월 ' + d + '일 ' + WD[wd] + '요일';
+      var holCount = 0;
+      evs.forEach(function(e){ if (e.cat === 'holiday') holCount++; });
+      if (hol) aria += ', 공휴일 ' + hol.title;
+      var norm = evs.length - holCount;
+      aria += norm ? ', 일정 ' + norm + '건' : (hol ? '' : ', 일정 없음');
+
+      html += '<button type="button" class="' + cls + '" data-date="' + k + '"'
+            + (evs.length ? ' aria-pressed="false"' : '')
+            + ' aria-label="' + esc(aria) + '">'
+            + '<span class="d">' + d + '</span>'
+            + '<span class="chips" aria-hidden="true">' + chips + '</span>'
+            + '</button>';
+    }
+    var tail = (7 - ((first + dim) % 7)) % 7;
+    for (var j = 0; j < tail; j++) html += '<div class="cal-day empty" aria-hidden="true"></div>';
+    daysBox.innerHTML = html;
+
+    var cells = daysBox.querySelectorAll('.cal-day[data-date]');
+    for (var c = 0; c < cells.length; c++){
+      cells[c].addEventListener('click', function(){
+        select(this.getAttribute('data-date'));
+      });
+    }
+
+    var target = (pick === undefined) ? nearestEvent(ym, true) : pick;
+    select(target || null);
+  }
+
+  /* ---------- 오늘·월 이동 ---------- */
+  function jumpTo(k){
+    var ym = k.slice(0, 7);
+    if (ym !== view || !daysBox.querySelector('.cal-day[data-date="' + k + '"]')) drawMonth(ym, k);
+    else select(k);
+    var wrap = document.querySelector('.cal-wrap');
+    if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  document.getElementById('calPrev').addEventListener('click', function(){
+    var i = monthList.indexOf(view);
+    if (i > 0) drawMonth(monthList[i - 1]);
+  });
+  document.getElementById('calNext').addEventListener('click', function(){
+    var i = monthList.indexOf(view);
+    if (i >= 0 && i < monthList.length - 1) drawMonth(monthList[i + 1]);
+  });
+  document.getElementById('calToday').addEventListener('click', function(){
+    var tm = todayKey.slice(0, 7);
+    if (monthList.indexOf(tm) !== -1) drawMonth(tm, todayKey);
+    else drawMonth(monthForToday());
+  });
+
+  /* ---------- 다가오는 일정 (오늘부터 날짜 순, 최대 8일) ---------- */
+  (function renderUpcoming(){
+    var box = document.getElementById('calUpcomingList');
+    if (!box) return;
+    var keys = Object.keys(byDate).filter(function(k){ return k >= todayKey; }).sort();
+    if (!keys.length){
+      box.innerHTML = '<p class="cal-up-empty">예정된 학사 일정이 없습니다.</p>';
+      return;
+    }
+    box.innerHTML = keys.slice(0, 8).map(function(k){
+      var p = parseKey(k);
+      var wd = new Date(p.y, p.m - 1, p.d).getDay();
+      var evs = byDate[k];
+      var names = [];
+      evs.slice().sort(function(a, b){ return EVENTS.indexOf(a) - EVENTS.indexOf(b); }).forEach(function(e){
+        var nm = e.short || e.title;
+        if (nm && names.indexOf(nm) === -1) names.push(nm);
+      });
+      var cat = CATS[evs[0].cat] ? evs[0].cat : 'class';
+      return '<button type="button" class="cal-up-item" data-date="' + k + '" aria-label="' + p.m + '월 ' + p.d + '일 ' + WD[wd] + '요일 일정 보기: ' + esc(names.join(', ')) + '">'
+           + '<i class="cal-up-dot k-' + cat + '" aria-hidden="true"></i>'
+           + '<span class="cal-up-date">' + p.m + '/' + p.d + ' (' + WD[wd] + ')</span>'
+           + '<span class="cal-up-name">' + esc(names.join(' · ')) + '</span>'
+           + '</button>';
+    }).join('');
+    var btns = box.querySelectorAll('.cal-up-item');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].addEventListener('click', function(){
+        jumpTo(this.getAttribute('data-date'));
+      });
+    }
+  })();
+
+  /* ---------- 첫 화면: 주소에 #YYYY-MM-DD 가 있으면 그 날짜, 없으면 이번 달 ---------- */
+  function dateFromHash(){
+    var m = String(location.hash || '').match(/^#(\d{4}-\d{2}-\d{2})$/);
+    return (m && byDate[m[1]]) ? m[1] : null;
+  }
+  window.addEventListener('hashchange', function(){
+    var hk = dateFromHash();
+    if (hk && hk !== document.querySelector('.cal-day.is-sel')?.getAttribute('data-date')) drawMonth(hk.slice(0, 7), hk);
+  });
+
+  var hashKey = dateFromHash();
+  if (hashKey) { drawMonth(hashKey.slice(0, 7), hashKey); }
+  else { drawMonth(monthForToday()); }
+
+  /* ---------- 공유: 링크 복사 + (지원 기기) Web Share ---------- */
+  var SHARE_URL = (location.protocol === 'http:' || location.protocol === 'https:')
+    ? location.href.split('#')[0]
+    : DEPLOY_URL;
+  var toast = document.getElementById('calToast');
+  var toastTimer = null;
+  function showToast(msg){
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.hidden = true; }, 2800);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyLink(msg){
+    var done = function(){ showToast(msg || '복사했어요! 카카오톡에 붙여넣기 하세요'); };
+    var fail = function(){
+      if (fallbackCopy(SHARE_URL)) done();
+      else showToast('주소를 복사하지 못했어요: ' + SHARE_URL);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(SHARE_URL).then(done).catch(fail);
+    } else fail();
+  }
+  var copyBtns = document.querySelectorAll('[data-share-copy]');
+  for (var cb = 0; cb < copyBtns.length; cb++) copyBtns[cb].addEventListener('click', function(){ copyLink(); });
+
+  var nativeBtn = document.getElementById('calShareNative');
+  if (nativeBtn){
+    nativeBtn.addEventListener('click', function(){
+      if (navigator.share){
+        navigator.share({
+          title: '쏘윌아이 캘린더',
+          text: '2027 겨울특강부터 신학기 개강까지 — 쏘윌아이영어학원 학원 일정을 한눈에 확인하세요.',
+          url: SHARE_URL
+        }).catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          copyLink('공유를 열지 못해 링크를 복사했어요');
+        });
+      } else {
+        copyLink('이 브라우저는 공유를 지원하지 않아 링크를 복사했어요');
+      }
+    });
+  }
+})();
+
+/* ==========================================================================
+   3) 모바일 햄버거 메뉴
+   ========================================================================== */
+(function(){
+  var toggle = document.getElementById('menuToggle');
+  var menu = document.getElementById('mobileMenu');
+  if (!toggle || !menu) return;
+  function setOpen(open){
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  }
+  toggle.addEventListener('click', function(){
+    setOpen(!menu.classList.contains('is-open'));
+  });
+  menu.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && menu.classList.contains('is-open')){ setOpen(false); toggle.focus(); }
+  });
+})();
+
+/* ==========================================================================
+   4) 모바일 하단 탭 바(캘린더 스크롤) · 다크 모드 토글
+   ========================================================================== */
+(function(){
+  var bnCal = document.getElementById('bnCalendar');
+  if (bnCal){
+    bnCal.addEventListener('click', function(){
+      var wrap = document.querySelector('.cal-wrap');
+      if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+})();
+
+(function(){
+  var root = document.documentElement;
+  var KEY = 'sowillCalTheme';
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var btn = document.getElementById('themeToggle');
+  var lbl = document.getElementById('themeToggleLabel');
+  if (!btn) return;
+  function stored(){
+    try { var v = localStorage.getItem(KEY); return (v === 'dark' || v === 'light') ? v : null; }
+    catch (e) { return null; }
+  }
+  function effective(){
+    var s = stored();
+    if (s) return s;
+    return (mq && mq.matches) ? 'dark' : 'light';
+  }
+  function apply(){
+    var s = stored();
+    var t = effective();
+    if (s) root.setAttribute('data-theme', s);
+    else root.removeAttribute('data-theme');
+    var dark = (t === 'dark');
+    btn.setAttribute('data-dark', dark ? 'true' : 'false');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    if (lbl) lbl.textContent = dark ? '라이트 모드' : '다크 모드';
+  }
+  btn.addEventListener('click', function(){
+    var next = (effective() === 'dark') ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    apply();
+  });
+  if (mq){
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+    else if (mq.addListener) mq.addListener(apply);
+  }
+  apply();
+})();
+</script>
+</body>
+</html>

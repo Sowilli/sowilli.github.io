@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6933AB">
+<title>입학원서 | 쏘윌아이영어학원 홈페이지</title>
+<meta property="og:site_name" content="쏘윌아이영어학원 홈페이지">
+<meta name="description" content="쏘윌아이영어학원 입학원서 작성 페이지입니다. 서울 관악구 관악로 287 401호 · 02-875-5756">
+<link rel="icon" type="image/png" href="sowill_logo_purple.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --purple: #6933AB;
+  --purple-dark: #53268C;
+  --purple-2: #7E4CC2;
+  --purple-soft: #F3EEFA;
+  --purple-soft-2: #E5D9F5;
+  --ink: #221A31;
+  --ink-2: #4A4159;
+  --muted: #7A728B;
+  --line: #E7E1EF;
+  --bg: #FAF8FD;
+  --surface: #FFFFFF;
+  --err: #C0262D;
+  --err-bg: #FDECEC;
+  --radius: 18px;
+  --shadow: 0 2px 6px rgba(60,30,110,.05), 0 12px 30px rgba(60,30,110,.07);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  line-height: 1.55; -webkit-text-size-adjust: 100%; word-break: keep-all;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+img { max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font-family: inherit; }
+
+/* ── 상단 바 ── */
+.site-head {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(255,255,255,.93); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.head-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; max-width: 720px; margin: 0 auto; }
+.logo-link { display: inline-flex; text-decoration: none; }
+.logo-img { height: 42px; width: auto; display: block; border-radius: 8px; }
+.head-call {
+  flex: 0 0 auto; text-decoration: none; font-weight: 800; font-size: 13px;
+  color: var(--purple); background: var(--purple-soft); border: 1px solid var(--purple-soft-2);
+  border-radius: 999px; padding: 8px 12px; white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .logo-img { height: 52px; }
+  .head-call { font-size: 14px; padding: 9px 16px; }
+}
+
+/* ── 히어로 ── */
+.hero { padding: 24px 0 12px; text-align: center; }
+.hero-badge {
+  display: inline-block; font-size: 12px; font-weight: 800; color: var(--purple);
+  background: var(--purple-soft); border: 1px solid var(--purple-soft-2); border-radius: 999px; padding: 6px 12px;
+}
+.hero h1 { margin: 14px 0 8px; font-size: 30px; line-height: 1.22; font-weight: 800; letter-spacing: -.03em; }
+.hero h1 span { color: var(--purple); }
+@media (min-width: 640px) { .hero h1 { font-size: 38px; } }
+.hero-sub { margin: 0 auto; max-width: 520px; font-size: 14.5px; color: var(--ink-2); }
+.quick-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 12px; }
+.ql {
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 13.5px; font-weight: 800;
+  border-radius: 12px; padding: 11px 15px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); box-shadow: 0 1px 2px rgba(60,30,110,.05);
+}
+.ql-blog { background: var(--purple); border-color: var(--purple); color: #fff; }
+.ql-blog:hover { background: var(--purple-dark); }
+.ql:not(.ql-blog):hover { border-color: var(--purple); color: var(--purple); }
+.info-row { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: 13px; color: var(--muted); font-weight: 600; }
+.info-row a { color: var(--purple); text-decoration: none; font-weight: 800; }
+
+/* ── 카드 공통 ── */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px 16px; margin-bottom: 16px;
+}
+@media (min-width: 640px) { .card { padding: 22px; } }
+
+/* ── 소개 동영상 ── */
+.video-card h2 { margin: 0 0 4px; font-size: 16.5px; letter-spacing: -.01em; }
+.video-card .vc-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #1D1630; border-radius: 14px; overflow: hidden; }
+.video-frame video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  background: #120E20; opacity: 0; transition: opacity .25s; z-index: 1;
+}
+.video-frame.ready video { opacity: 1; }
+.video-frame:not(.ready) video { pointer-events: none; }
+.video-fallback {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 5px; padding: 16px; color: #fff;
+  background: radial-gradient(120% 120% at 20% 0%, #7E4CC2 0%, #4B2385 55%, #2C1454 100%);
+}
+.video-frame.ready .video-fallback { display: none; }
+.vf-icon { font-size: 30px; line-height: 1; }
+.vf-title { font-size: 15.5px; font-weight: 800; }
+.vf-sub { font-size: 12.5px; color: #E4D9F7; line-height: 1.55; }
+.vf-blog {
+  display: inline-block; margin-top: 5px; text-decoration: none; color: #4B2385; background: #fff;
+  font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 7px 13px;
+}
+
+/* ── 폼 ── */
+.form-sec { margin-bottom: 14px; }
+.sec-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; }
+.sec-num {
+  flex: 0 0 28px; width: 28px; height: 28px; border-radius: 9px; background: var(--purple); color: #fff;
+  font-weight: 800; font-size: 14px; display: grid; place-items: center; margin-top: 1px;
+}
+.sec-head h2 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
+.sec-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.sec-head em, .field em, .check-card em { font-style: normal; color: var(--purple); font-weight: 800; }
+.grid2 { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
+@media (min-width: 560px) {
+  .grid2 { grid-template-columns: 1fr 1fr; }
+  .span2 { grid-column: 1 / -1; }
+}
+.field { margin-bottom: 13px; }
+.field label, .field .lbl { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+.field .lbl small { font-weight: 600; color: var(--muted); font-size: 11.5px; }
+.field input[type=text], .field input[type=tel], .field input[type=date], .field select, .field textarea {
+  width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+  padding: 12px 13px; font-size: 16px; line-height: 1.4; transition: border-color .15s, box-shadow .15s;
+  -webkit-appearance: none; appearance: none; margin: 0;
+}
+.field input[type=date] { min-height: 48px; }
+.field select {
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%237A728B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 13px center;
+}
+.field textarea { resize: vertical; min-height: 92px; }
+.field input::placeholder, .field textarea::placeholder { color: #B4ACC3; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(105,51,171,.14);
+}
+.field input.invalid, .field select.invalid, .field textarea.invalid { border-color: var(--err); background: #FFFBFB; }
+.err { margin: 5px 0 0; font-size: 12px; font-weight: 700; color: var(--err); }
+.err:empty { display: none; }
+
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg-opt { position: relative; cursor: pointer; margin: 0; }
+.seg-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.seg-opt span {
+  display: inline-block; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+  font-size: 13.5px; font-weight: 700; color: var(--ink-2); background: #fff;
+}
+.seg-opt input:checked + span { border-color: var(--purple); background: var(--purple-soft); color: var(--purple); }
+.seg-opt input:focus-visible + span { box-shadow: 0 0 0 3px rgba(105,51,171,.18); }
+
+.check-cards { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) { .check-cards { grid-template-columns: 1fr 1fr; } }
+.check-card {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px; border: 1.5px solid var(--line);
+  border-radius: 13px; cursor: pointer; background: #fff; margin: 0;
+}
+.check-card input { width: 20px; height: 20px; flex: 0 0 20px; margin: 1px 0 0; accent-color: var(--purple); }
+.check-card b { display: block; font-size: 13.5px; font-weight: 800; }
+.check-card small { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+.check-card:has(input:checked) { border-color: var(--purple); background: var(--purple-soft); }
+.check-card.invalid { border-color: var(--err); background: var(--err-bg); }
+
+.consent-box { margin-top: 4px; }
+.consent-detail {
+  margin: 8px 0 0; font-size: 12.5px; color: var(--muted); background: var(--purple-soft);
+  border-radius: 12px; padding: 10px 12px;
+}
+.consent-detail summary { cursor: pointer; font-weight: 800; color: var(--purple); }
+.consent-detail ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.65; }
+.consent-detail b { color: var(--ink-2); }
+
+.submit-btn {
+  width: 100%; margin-top: 6px; border: none; border-radius: 15px; background: var(--purple); color: #fff;
+  font-size: 17px; font-weight: 800; padding: 16px; cursor: pointer; letter-spacing: -.01em;
+  box-shadow: 0 8px 20px rgba(105,51,171,.26);
+}
+.submit-btn:hover { background: var(--purple-dark); }
+.submit-btn:active { transform: translateY(1px); }
+.submit-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.55; }
+
+.draft-notice {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--purple-soft); border: 1px solid var(--purple-soft-2); border-radius: 13px;
+  padding: 10px 12px; font-size: 12.5px; font-weight: 700; color: var(--purple-dark); margin-bottom: 12px;
+}
+.draft-notice button {
+  border: none; background: var(--purple); color: #fff; font-weight: 800; font-size: 12px;
+  border-radius: 9px; padding: 7px 10px; cursor: pointer; white-space: nowrap;
+}
+
+/* ── 완료 화면 ── */
+body.is-done .video-card, body.is-done #admForm, body.is-done #draftNotice { display: none; }
+.done-hero { text-align: center; padding: 20px 6px 12px; }
+.done-check {
+  width: 58px; height: 58px; border-radius: 50%; background: var(--purple); color: #fff;
+  font-size: 30px; display: grid; place-items: center; margin: 0 auto 12px; font-weight: 800;
+}
+.done-hero h2 { margin: 0 0 6px; font-size: 23px; letter-spacing: -.02em; }
+.done-hero p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+.done-hero a { color: var(--purple); font-weight: 800; }
+.done-card { padding-top: 16px; }
+.done-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) {
+  .done-actions { grid-template-columns: 1fr 1fr; }
+  .done-actions .act-primary { grid-column: 1 / -1; }
+}
+.act {
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+  border-radius: 13px; padding: 14px 12px; font-size: 14px; font-weight: 800; cursor: pointer;
+  border: 1.5px solid var(--purple-soft-2); background: #fff; color: var(--purple-dark);
+}
+.act:hover { border-color: var(--purple); }
+.act:active { transform: translateY(1px); }
+.act-primary { background: var(--purple); border-color: var(--purple); color: #fff; font-size: 15.5px; padding: 16px; }
+.act-primary:hover { background: var(--purple-dark); }
+.done-tip {
+  margin: 10px 0 14px; font-size: 12px; color: var(--muted); background: var(--purple-soft);
+  border-radius: 10px; padding: 9px 11px; line-height: 1.55;
+}
+.sum-title { margin: 6px 0 8px; font-size: 14.5px; }
+.sum-list { margin: 0; border-top: 1.5px solid var(--line); }
+.sum-row {
+  display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding: 9px 2px;
+  border-bottom: 1px solid var(--line); font-size: 13.5px;
+}
+.sum-row dt { color: var(--muted); font-weight: 700; font-size: 12.5px; padding-top: 1px; }
+.sum-row dd { margin: 0; font-weight: 600; white-space: pre-line; word-break: break-word; }
+.sum-row dd.empty { color: #B9B2C7; font-weight: 500; }
+.json-detail { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.json-detail summary { cursor: pointer; font-weight: 800; color: var(--purple); }
+.json-detail textarea {
+  width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.5;
+  background: #FAF8FD; color: var(--ink-2); resize: vertical;
+}
+.done-foot { text-align: center; margin: 6px 0 22px; }
+.ghost-btn {
+  border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 12px 18px;
+  font-size: 13.5px; font-weight: 800; color: var(--ink-2); cursor: pointer;
+}
+.ghost-btn:hover { border-color: var(--purple); color: var(--purple); }
+
+/* ── 푸터·토스트 ── */
+.site-foot { padding: 8px 0 34px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.8; }
+.site-foot b { color: var(--ink-2); }
+.site-foot a { color: var(--purple); text-decoration: none; font-weight: 700; }
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+  background: #221A31; color: #fff; padding: 11px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; z-index: 99; opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; max-width: 90vw; text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show { opacity: .96; transform: translate(-50%, 0); }
+
+/* ── 인쇄용 입학원서 ── */
+.print-sheet { display: none; }
+@media print {
+  @page { size: A4; margin: 12mm 11mm; }
+  html, body { background: #fff !important; }
+  body > *:not(#printSheet) { display: none !important; }
+  #printSheet { display: block !important; color: #111; font-size: 11px; line-height: 1.5; }
+  .ps-head { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #222; padding-bottom: 8px; margin-bottom: 10px; }
+  .ps-logo { height: 44px; width: auto; }
+  .ps-head-right { flex: 1; text-align: right; }
+  .ps-head h1 { margin: 0; font-size: 22px; letter-spacing: .32em; }
+  .ps-sub { font-size: 9.5px; color: #333; margin-top: 2px; }
+  .ps-h { font-size: 11.5px; margin: 12px 0 4px; padding-left: 6px; border-left: 3px solid #6933AB; }
+  .ps-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .ps-table th, .ps-table td { border: 1px solid #999; padding: 5px 6px; vertical-align: top; text-align: left; font-size: 10px; word-break: break-word; }
+  .ps-table th { background: #F3EEFA !important; width: 18%; font-weight: 800; color: #333; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ps-box { border: 1px solid #999; padding: 6px 7px; min-height: 20px; font-size: 10px; white-space: pre-line; }
+  .ps-consent { margin-top: 10px; border: 1px solid #999; padding: 6px 7px; font-size: 9px; color: #333; line-height: 1.5; }
+  .ps-sign { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 11px; }
+  .ps-foot { margin-top: 14px; border-top: 1px solid #999; padding-top: 5px; font-size: 8.5px; color: #555; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="logo-link" href="#top" aria-label="쏘윌아이영어학원 입학원서 홈으로"><img class="logo-img" src="sowill_logo_purple.png" alt="So will ELITE ENGLISH EDUCATION"></a>
+    <a class="head-call" href="tel:028755756">☎ 02-875-5756</a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <span class="hero-badge">2027 신학기 · 겨울특강 입학 상담</span>
+    <h1>쏘윌아이영어학원<br><span>입학원서</span></h1>
+    <p class="hero-sub">아래 내용을 작성해 주시면 담당 선생님이 확인한 뒤 순서대로 연락드립니다. 3~5분이면 충분해요.</p>
+    <div class="quick-links">
+      <a class="ql" href="../">📅 학원 캘린더</a>
+      <a class="ql" href="../teachers/">👩‍🏫 선생님 소개</a>
+      <a class="ql ql-blog" href="https://blog.naver.com/sowilli_english" target="_blank" rel="noopener">📗 공식 네이버 블로그</a>
+      <a class="ql" href="https://sowilliedu.imweb.me/" target="_blank" rel="noopener">📚 쏘윌 교재몰</a>
+      <a class="ql" href="../timetable/?mode=teacher">👩‍🏫 강사 로그인</a>
+      <a class="ql" href="../timetable/?mode=admin">👑 관리자 로그인</a>
+    </div>
+    <div class="info-row">
+      <span>📍 서울 관악구 관악로 287 401호</span>
+      <a href="tel:028755756">☎ 02-875-5756</a>
+    </div>
+  </section>
+
+  <!-- ── 소개 동영상 ── -->
+  <section class="card video-card">
+    <h2>🎬 쏘윌 소개 영상</h2>
+    <p class="vc-sub">쏘윌아이영어학원의 수업과 분위기를 영상으로 먼저 만나 보세요.</p>
+    <div class="video-frame" id="videoFrame">
+      <video id="introVideo" controls playsinline preload="metadata" poster="sowill-intro-poster.jpg">
+        <source id="introSource" src="sowill-intro.mp4" type="video/mp4">
+      </video>
+      <div class="video-fallback" id="videoFallback">
+        <div class="vf-icon">🎬</div>
+        <div class="vf-title">쏘윌 소개 영상 준비 중입니다</div>
+        <div class="vf-sub">곧 이 자리에서 학원 소개 영상을 보실 수 있어요.<br>그동안 공식 블로그에서 쏘윌 이야기를 만나보세요.</div>
+        <a class="vf-blog" href="https://blog.naver.com/sowilli_english" target="_blank" rel="noopener">📗 공식 블로그 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="draft-notice" id="draftNotice" hidden>
+    <span>✏️ 이전에 작성하던 입학원서를 불러왔습니다.</span>
+    <button type="button" onclick="clearDraftAndForm()">새로 작성</button>
+  </div>
+
+  <!-- ── 입학원서 폼 ── -->
+  <form id="admForm" novalidate autocomplete="on">
+
+    <section class="card form-sec">
+      <div class="sec-head">
+        <span class="sec-num">1</span>
+        <div><h2>기본사항</h2><p>학생과 보호자 정보를 적어 주세요. <em>*</em> 표시는 필수입니다.</p></div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="f_name">학생 이름 <em>*</em></label>
+          <input id="f_name" type="text" placeholder="예: 김쏘윌" maxlength="30" autocomplete="off" required>
+          <p class="err" id="err_name"></p>
+        </div>
+        <div class="field">
+          <label for="f_school">학교</label>
+          <input id="f_school" type="text" placeholder="예: 쏘윌초등학교" maxlength="40" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f_grade">학년</label>
+          <select id="f_grade">
+            <option value="">학년 선택</option>
+            <option value="유치">유치 (7세)</option>
+            <option value="초1">초등 1학년</option>
+            <option value="초2">초등 2학년</option>
+            <option value="초3">초등 3학년</option>
+            <option value="초4">초등 4학년</option>
+            <option value="초5">초등 5학년</option>
+            <option value="초6">초등 6학년</option>
+            <option value="중1">중등 1학년</option>
+            <option value="중2">중등 2학년</option>
+            <option value="중3">중등 3학년</option>
+            <option value="고1">고등 1학년</option>
+            <option value="고2">고등 2학년</option>
+            <option value="고3">고등 3학년</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f_birth">생년월일</label>
+          <input id="f_birth" type="date">
+        </div>
+        <div class="field">
+          <label for="f_phone">학생 연락처</label>
+          <input id="f_phone" type="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="20" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f_parentName">보호자 성함 <em>*</em></label>
+          <input id="f_parentName" type="text" placeholder="예: 김보호" maxlength="30" autocomplete="off" required>
+          <p class="err" id="err_parentName"></p>
+        </div>
+        <div class="field span2">
+          <label for="f_parentPhone">보호자 연락처 <em>*</em></label>
+          <input id="f_parentPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" maxlength="20" autocomplete="off" required>
+          <p class="err" id="err_parentPhone"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card form-sec">
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <div><h2>레벨</h2><p>현재 영어 학습 경험과 레벨테스트 희망 일시를 알려 주세요.</p></div>
+      </div>
+      <div class="grid2">
+        <div class="field span2">
+          <label for="f_level">현재 영어 학습 경험 · 레벨</label>
+          <select id="f_level">
+            <option value="">선택해 주세요</option>
+            <option value="처음 (입문)">처음 시작해요 (입문)</option>
+            <option value="파닉스">파닉스</option>
+            <option value="기초 리딩">기초 리딩</option>
+            <option value="리딩">리딩</option>
+            <option value="문법">문법</option>
+            <option value="스피킹">스피킹</option>
+            <option value="중등 준비">중등 준비</option>
+            <option value="중등">중등</option>
+            <option value="고등">고등</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f_testDate">레벨테스트 희망 날짜</label>
+          <input id="f_testDate" type="date">
+        </div>
+        <div class="field">
+          <label for="f_testTime">레벨테스트 희망 시간대</label>
+          <select id="f_testTime">
+            <option value="">선택해 주세요</option>
+            <option value="오전 (10시~12시)">오전 (10시~12시)</option>
+            <option value="오후 (1시~4시)">오후 (1시~4시)</option>
+            <option value="저녁 (5시~7시)">저녁 (5시~7시)</option>
+            <option value="주말">주말</option>
+            <option value="협의 후 결정">협의 후 결정</option>
+          </select>
+        </div>
+        <div class="field span2">
+          <label for="f_testMemo">레벨테스트 관련 메모</label>
+          <textarea id="f_testMemo" rows="2" placeholder="예: 파닉스부터 다시 시작했는지 궁금해요 / 주말만 가능합니다"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card form-sec">
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <div><h2>수업 시작일</h2><p>희망하시는 등원 시작일을 골라 주세요.</p></div>
+      </div>
+      <div class="field">
+        <label for="f_startDate">희망 등원시작일</label>
+        <input id="f_startDate" type="date">
+      </div>
+    </section>
+
+    <section class="card form-sec">
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <div><h2>당부말</h2><p>학부모님께서 꼭 전하고 싶은 말, 아이 성향, 특이사항을 자유롭게 적어 주세요.</p></div>
+      </div>
+      <div class="field">
+        <textarea id="f_wish" rows="4" placeholder="예: 내성적이지만 선생님 말씀은 잘 따라요. 숙제 양이 너무 많지 않았으면 좋겠습니다."></textarea>
+      </div>
+    </section>
+
+    <section class="card form-sec">
+      <div class="sec-head">
+        <span class="sec-num">5</span>
+        <div><h2>기타</h2><p>알게 된 경로와 관심 프로그램을 알려 주세요.</p></div>
+      </div>
+      <div class="field">
+        <label for="f_source">알게 된 경로</label>
+        <select id="f_source">
+          <option value="">선택해 주세요</option>
+          <option value="블로그">네이버 블로그</option>
+          <option value="지인 소개">지인 소개</option>
+          <option value="전단지">전단지</option>
+          <option value="검색">인터넷 검색</option>
+          <option value="기타">기타</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="lbl">픽업 셔틀 희망 여부</span>
+        <div class="seg" role="radiogroup" aria-label="픽업 셔틀 희망 여부">
+          <label class="seg-opt"><input type="radio" name="shuttle" value="희망"><span>희망해요</span></label>
+          <label class="seg-opt"><input type="radio" name="shuttle" value="미희망"><span>희망하지 않아요</span></label>
+          <label class="seg-opt"><input type="radio" name="shuttle" value="미정" checked><span>미정</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl">겨울특강 · 원서 북클럽 관심 여부 <small>(복수 선택 가능)</small></span>
+        <div class="check-cards">
+          <label class="check-card"><input type="checkbox" id="f_winter"><span><b>2027 겨울특강</b><small>나 혼자 외운다 · Winter School</small></span></label>
+          <label class="check-card"><input type="checkbox" id="f_bookclub"><span><b>원서 북클럽</b><small>원서 읽기 프로그램</small></span></label>
+        </div>
+      </div>
+      <div class="field consent-box">
+        <label class="check-card" id="consentCard">
+          <input type="checkbox" id="f_consent">
+          <span><b>개인정보 수집·이용에 동의합니다. <em>*</em></b><small>입학 상담과 수업 안내를 위해 꼭 필요합니다.</small></span>
+        </label>
+        <details class="consent-detail">
+          <summary>수집 항목 · 이용 목적 · 보유 기간 보기</summary>
+          <ul>
+            <li><b>수집 항목</b>: 학생 이름·학교·학년·생년월일·연락처, 보호자 성함·연락처, 레벨테스트 희망 일시, 상담 메모</li>
+            <li><b>이용 목적</b>: 입학 상담 및 학원 수업 안내(전화·문자)</li>
+            <li><b>보유 기간</b>: 상담 완료 후 6개월 이내 파기</li>
+            <li>동의를 거부하실 수 있으며, 거부 시 입학 상담이 제한될 수 있습니다.</li>
+          </ul>
+        </details>
+        <p class="err" id="err_consent"></p>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">입학원서 제출하기 →</button>
+      <p class="submit-note">제출하시면 요약 화면에서 <b>카톡·문자 전송용 문구</b>를 한 번에 복사해 학원으로 보내실 수 있습니다.</p>
+    </section>
+
+  </form>
+
+  <!-- ── 완료 화면 ── -->
+  <section id="doneSection" hidden>
+    <div class="done-hero">
+      <div class="done-check">✓</div>
+      <h2>입학원서가 완성되었습니다</h2>
+      <p>아래 <b>① 카톡·문자용 문구</b>를 복사해서 학원(<a href="tel:028755756">02-875-5756</a>)으로 보내 주세요.<br>또는 화면의 입학원서를 인쇄·PDF로 저장해 오셔도 됩니다.</p>
+    </div>
+    <div class="card done-card">
+      <div class="done-actions">
+        <button type="button" class="act act-primary" id="btnCopyMsg" onclick="copyMessage()">① 📋 카톡·문자 전송용 문구 복사</button>
+        <button type="button" class="act" id="btnCopyJson" onclick="copyAdmissionJSON()">② 🧾 관리용 JSON 복사</button>
+        <button type="button" class="act" id="btnDownJson" onclick="downloadAdmissionJSON()">② ⬇ 관리용 JSON 다운로드</button>
+        <button type="button" class="act" id="btnPrint" onclick="printAdmission()">③ 🖨 A4 입학원서 인쇄 / PDF 저장</button>
+      </div>
+      <div class="done-tip">② 관리용 JSON은 학원에서 <b>학생 관리 카드</b>로 바로 등록할 때 사용합니다. 학부모님은 ①만 복사해서 보내 주시면 됩니다.</div>
+      <div id="doneSummary"></div>
+      <details class="json-detail">
+        <summary>관리용 JSON 미리보기</summary>
+        <textarea id="jsonPreview" readonly rows="8"></textarea>
+      </details>
+    </div>
+    <div class="done-foot">
+      <button type="button" class="ghost-btn" onclick="startNewApplication()">➕ 새 입학원서 작성하기</button>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div><b>쏘윌아이영어학원</b> · So will ELITE ENGLISH EDUCATION</div>
+    <div>서울 관악구 관악로 287 401호 · <a href="tel:028755756">02-875-5756</a></div>
+    <div><a href="https://blog.naver.com/sowilli_english" target="_blank" rel="noopener">공식 블로그 blog.naver.com/sowilli_english</a> · <a href="https://sowilliedu.imweb.me/" target="_blank" rel="noopener">교재몰 sowilliedu.imweb.me</a></div>
+  </footer>
+
+</main>
+
+<!-- 인쇄 전용 A4 입학원서 (화면에서는 숨김) -->
+<div id="printSheet" class="print-sheet" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════ 쏘윌아이영어학원 · 웹 입학원서 ══════════ */
+const DRAFT_KEY = 'sowill_adm_draft_v1';
+let lastAdmission = null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+function dateKo(d){
+  if (!d) return '';
+  const p = String(d).split('-');
+  if (p.length !== 3) return d;
+  return p[0] + '.' + p[1] + '.' + p[2];
+}
+function kstYmd(iso){
+  const d = iso ? new Date(iso) : new Date();
+  if (isNaN(d.getTime())) return '';
+  return new Date(d.getTime() + 9 * 3600000).toISOString().slice(0, 10);
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+/* ── 소개 영상: 파일이 있으면 재생, 없으면 안내 배너 ── */
+(function initVideo(){
+  const frame = $('videoFrame');
+  const v = $('introVideo');
+  const src = $('introSource');
+  if (!frame || !v || !src) return;
+  let settled = false;
+  function showVideo(){ if (settled) return; settled = true; frame.classList.add('ready'); }
+  function showFallback(){ if (settled) return; settled = true; frame.classList.add('missing'); }
+  v.addEventListener('loadedmetadata', showVideo);
+  v.addEventListener('loadeddata', showVideo);
+  v.addEventListener('canplay', showVideo);
+  src.addEventListener('error', showFallback);
+  v.addEventListener('error', showFallback);
+  try { v.load(); } catch(e){}
+  if (v.readyState >= 1) showVideo();
+})();
+
+/* ── 폼 수집 · 임시 저장(localStorage) ── */
+function collectForm(){
+  const g = id => { const el = $(id); return el ? String(el.value || '').trim() : ''; };
+  const shuttleEl = document.querySelector('input[name="shuttle"]:checked');
+  return {
+    name: g('f_name'), school: g('f_school'), grade: g('f_grade'), birth: g('f_birth'), phone: g('f_phone'),
+    parentName: g('f_parentName'), parentPhone: g('f_parentPhone'),
+    level: g('f_level'), testDate: g('f_testDate'), testTime: g('f_testTime'), testMemo: g('f_testMemo'),
+    startDate: g('f_startDate'), wish: g('f_wish'), source: g('f_source'),
+    shuttle: shuttleEl ? shuttleEl.value : '미정',
+    winterInterest: !!($('f_winter') && $('f_winter').checked),
+    bookClubInterest: !!($('f_bookclub') && $('f_bookclub').checked),
+    consent: !!($('f_consent') && $('f_consent').checked)
+  };
+}
+function saveDraft(){
+  try {
+    const d = collectForm();
+    delete d.consent;
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+  } catch(e){}
+}
+function restoreDraft(){
+  let raw = '';
+  try { raw = localStorage.getItem(DRAFT_KEY) || ''; } catch(e){}
+  if (!raw) return false;
+  let d = null;
+  try { d = JSON.parse(raw); } catch(e){ return false; }
+  if (!d || typeof d !== 'object') return false;
+  const hasAny = ['name', 'school', 'grade', 'birth', 'phone', 'parentName', 'parentPhone', 'level', 'testDate', 'testTime', 'testMemo', 'startDate', 'wish', 'source'].some(k => d[k]) || d.winterInterest || d.bookClubInterest || (d.shuttle && d.shuttle !== '미정');
+  if (!hasAny) return false;
+  const set = (id, v) => { const el = $(id); if (el && v != null) el.value = v; };
+  set('f_name', d.name); set('f_school', d.school); set('f_grade', d.grade); set('f_birth', d.birth); set('f_phone', d.phone);
+  set('f_parentName', d.parentName); set('f_parentPhone', d.parentPhone);
+  set('f_level', d.level); set('f_testDate', d.testDate); set('f_testTime', d.testTime); set('f_testMemo', d.testMemo);
+  set('f_startDate', d.startDate); set('f_wish', d.wish); set('f_source', d.source);
+  const sh = document.querySelector('input[name="shuttle"][value="' + (d.shuttle || '미정') + '"]');
+  if (sh) sh.checked = true;
+  if ($('f_winter')) $('f_winter').checked = !!d.winterInterest;
+  if ($('f_bookclub')) $('f_bookclub').checked = !!d.bookClubInterest;
+  return true;
+}
+function clearDraftAndForm(){
+  try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
+  const form = $('admForm');
+  if (form) form.reset();
+  const d = document.querySelector('input[name="shuttle"][value="미정"]');
+  if (d) d.checked = true;
+  clearErrors();
+  if ($('draftNotice')) $('draftNotice').hidden = true;
+  toast('새 입학원서로 다시 시작합니다');
+}
+
+/* ── 검증 ── */
+function clearErrors(){
+  document.querySelectorAll('.err').forEach(e => { e.textContent = ''; });
+  document.querySelectorAll('.invalid').forEach(e => e.classList.remove('invalid'));
+  const cc = $('consentCard');
+  if (cc) cc.classList.remove('invalid');
+}
+function validateForm(d){
+  clearErrors();
+  const errs = [];
+  const digits = s => String(s || '').replace(/[^0-9]/g, '');
+  if (!d.name) errs.push({ fid: 'f_name', eid: 'err_name', msg: '학생 이름을 입력해 주세요.' });
+  if (!d.parentName) errs.push({ fid: 'f_parentName', eid: 'err_parentName', msg: '보호자 성함을 입력해 주세요.' });
+  if (!d.parentPhone) errs.push({ fid: 'f_parentPhone', eid: 'err_parentPhone', msg: '보호자 연락처를 입력해 주세요.' });
+  else if (digits(d.parentPhone).length < 9) errs.push({ fid: 'f_parentPhone', eid: 'err_parentPhone', msg: '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)' });
+  if (!d.consent) errs.push({ fid: 'f_consent', eid: 'err_consent', msg: '개인정보 수집·이용에 동의해 주세요.' });
+  errs.forEach(e => {
+    const el = $(e.fid);
+    if (e.fid === 'f_consent') {
+      const cc = $('consentCard');
+      if (cc) cc.classList.add('invalid');
+    } else if (el) {
+      el.classList.add('invalid');
+    }
+    const msgEl = $(e.eid);
+    if (msgEl) msgEl.textContent = e.msg;
+  });
+  if (errs.length) {
+    const target = $(errs[0].eid === 'err_consent' ? 'f_consent' : errs[0].fid);
+    if (target && target.scrollIntoView) {
+      const wrap = target.closest('.field') || target.closest('.consent-box') || target;
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (target && target.focus) { try { target.focus({ preventScroll: true }); } catch(e){ try { target.focus(); } catch(e2){} } }
+  }
+  return errs.length === 0;
+}
+
+/* ── 문구 · JSON ── */
+function buildMessageText(d){
+  const L = [];
+  L.push('[쏘윌아이영어학원 입학원서]');
+  L.push('작성일: ' + kstYmd(d.createdAt).replace(/-/g, '.'));
+  L.push('');
+  L.push('■ 기본사항');
+  L.push('· 학생 이름: ' + (d.name || '-'));
+  L.push('· 학교 / 학년: ' + ([d.school, d.grade].filter(Boolean).join(' / ') || '-'));
+  if (d.birth) L.push('· 생년월일: ' + d.birth);
+  if (d.phone) L.push('· 학생 연락처: ' + d.phone);
+  L.push('· 보호자: ' + (d.parentName || '-') + (d.parentPhone ? ' (' + d.parentPhone + ')' : ''));
+  L.push('');
+  L.push('■ 레벨');
+  L.push('· 현재 레벨: ' + (d.level || '-'));
+  const testWhen = [d.testDate, d.testTime].filter(Boolean).join(' ');
+  L.push('· 레벨테스트 희망: ' + (testWhen || '미정'));
+  if (d.testMemo) L.push('· 메모: ' + d.testMemo);
+  L.push('');
+  L.push('■ 수업 시작일');
+  L.push('· 희망 등원시작일: ' + (d.startDate || '미정'));
+  if (d.wish) {
+    L.push('');
+    L.push('■ 당부말');
+    L.push(d.wish);
+  }
+  L.push('');
+  L.push('■ 기타');
+  L.push('· 알게 된 경로: ' + (d.source || '-'));
+  L.push('· 픽업 셔틀: ' + (d.shuttle || '미정'));
+  const interests = [];
+  if (d.winterInterest) interests.push('2027 겨울특강');
+  if (d.bookClubInterest) interests.push('원서 북클럽');
+  L.push('· 관심 프로그램: ' + (interests.length ? interests.join(', ') : '없음'));
+  return L.join('\n');
+}
+function buildAdmissionJSON(){
+  const d = lastAdmission;
+  if (!d) return null;
+  return {
+    app: 'sowill-admission',
+    version: 1,
+    id: d.admissionId,
+    createdAt: d.createdAt,
+    student: {
+      name: d.name, school: d.school, grade: d.grade, birth: d.birth, phone: d.phone,
+      parentName: d.parentName, parentPhone: d.parentPhone,
+      level: d.level, testDate: d.testDate, testTime: d.testTime, testMemo: d.testMemo,
+      startDate: d.startDate, wish: d.wish,
+      source: d.source, shuttle: d.shuttle,
+      winterInterest: !!d.winterInterest, bookClubInterest: !!d.bookClubInterest,
+      consent: true
+    }
+  };
+}
+function copyToClipboard(txt){
+  const fallback = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch(e){ return false; }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(txt).then(() => true).catch(() => fallback());
+  }
+  return Promise.resolve(fallback());
+}
+function copyMessage(){
+  if (!lastAdmission) return;
+  copyToClipboard(buildMessageText(lastAdmission)).then(ok => {
+    toast(ok ? '복사했습니다 · 카톡이나 문자에 붙여넣어 학원으로 보내 주세요' : '복사가 안 되면 요약을 길게 눌러 복사해 주세요');
+  });
+}
+function copyAdmissionJSON(){
+  if (!lastAdmission) return;
+  copyToClipboard(JSON.stringify(buildAdmissionJSON(), null, 2)).then(ok => {
+    toast(ok ? '관리용 JSON을 복사했습니다' : '복사가 안 되면 [관리용 JSON 미리보기]에서 길게 눌러 복사해 주세요');
+  });
+}
+function downloadAdmissionJSON(){
+  if (!lastAdmission) return;
+  const blob = new Blob([JSON.stringify(buildAdmissionJSON(), null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safeName = String(lastAdmission.name || '학생').replace(/[\\/:*?"<>|\s]+/g, '_');
+  a.href = url;
+  a.download = '쏘윌_입학원서_' + safeName + '_' + kstYmd(lastAdmission.createdAt) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast('관리용 JSON 파일을 내려받았습니다');
+}
+
+/* ── 완료 화면 요약 ── */
+function renderDone(d){
+  const rows = [
+    ['학생 이름', d.name],
+    ['학교 / 학년', [d.school, d.grade].filter(Boolean).join(' ')],
+    ['생년월일', d.birth],
+    ['학생 연락처', d.phone],
+    ['보호자 성함', d.parentName],
+    ['보호자 연락처', d.parentPhone],
+    ['현재 영어 레벨', d.level],
+    ['레벨테스트 희망', [d.testDate, d.testTime].filter(Boolean).join(' ')],
+    ['레벨테스트 메모', d.testMemo],
+    ['희망 등원시작일', d.startDate],
+    ['당부말', d.wish],
+    ['알게 된 경로', d.source],
+    ['픽업 셔틀', d.shuttle],
+    ['겨울특강 관심', d.winterInterest ? '관심 있음' : ''],
+    ['원서 북클럽 관심', d.bookClubInterest ? '관심 있음' : ''],
+    ['개인정보 동의', d.consent ? '동의함' : '']
+  ];
+  const sum = $('doneSummary');
+  if (sum) {
+    sum.innerHTML = '<h3 class="sum-title">📄 작성하신 입학원서 요약</h3><dl class="sum-list">' +
+      rows.map(r => `<div class="sum-row"><dt>${esc(r[0])}</dt><dd class="${r[1] ? '' : 'empty'}">${r[1] ? esc(r[1]) : '-'}</dd></div>`).join('') +
+      '</dl>';
+  }
+  const jp = $('jsonPreview');
+  if (jp) jp.value = JSON.stringify(buildAdmissionJSON(), null, 2);
+}
+
+/* ── A4 인쇄용 입학원서 ── */
+function buildPrintSheet(d){
+  const el = $('printSheet');
+  if (!el) return;
+  const interests = [];
+  if (d.winterInterest) interests.push('2027 겨울특강');
+  if (d.bookClubInterest) interests.push('원서 북클럽');
+  const testWhen = [d.testDate, d.testTime].filter(Boolean).join(' ');
+  el.innerHTML = `
+    <div class="ps-head">
+      <img class="ps-logo" src="sowill_logo_purple.png" alt="So will ELITE ENGLISH EDUCATION">
+      <div class="ps-head-right">
+        <h1>입 학 원 서</h1>
+        <div class="ps-sub">쏘윌아이영어학원 · So will ELITE ENGLISH EDUCATION</div>
+      </div>
+    </div>
+    <h2 class="ps-h">기본사항</h2>
+    <table class="ps-table">
+      <colgroup><col style="width:18%"><col style="width:32%"><col style="width:18%"><col style="width:32%"></colgroup>
+      <tbody>
+        <tr><th>학생 이름</th><td><b>${esc(d.name || '')}</b></td><th>학교 / 학년</th><td>${esc([d.school, d.grade].filter(Boolean).join(' ') || '')}</td></tr>
+        <tr><th>생년월일</th><td>${esc(d.birth || '')}</td><th>학생 연락처</th><td>${esc(d.phone || '')}</td></tr>
+        <tr><th>보호자 성함</th><td>${esc(d.parentName || '')}</td><th>보호자 연락처</th><td>${esc(d.parentPhone || '')}</td></tr>
+      </tbody>
+    </table>
+    <h2 class="ps-h">레벨</h2>
+    <table class="ps-table">
+      <colgroup><col style="width:18%"><col style="width:32%"><col style="width:18%"><col style="width:32%"></colgroup>
+      <tbody>
+        <tr><th>현재 영어 레벨</th><td colspan="3">${esc(d.level || '')}</td></tr>
+        <tr><th>레벨테스트 희망</th><td>${esc(testWhen)}</td><th>메모</th><td>${esc(d.testMemo || '')}</td></tr>
+      </tbody>
+    </table>
+    <h2 class="ps-h">수업 시작일</h2>
+    <table class="ps-table">
+      <colgroup><col style="width:18%"><col style="width:82%"></colgroup>
+      <tbody>
+        <tr><th>희망 등원시작일</th><td>${esc(d.startDate || '미정')}</td></tr>
+      </tbody>
+    </table>
+    <h2 class="ps-h">당부말</h2>
+    <div class="ps-box">${esc(d.wish || '')}</div>
+    <h2 class="ps-h">기타</h2>
+    <table class="ps-table">
+      <colgroup><col style="width:18%"><col style="width:32%"><col style="width:18%"><col style="width:32%"></colgroup>
+      <tbody>
+        <tr><th>알게 된 경로</th><td>${esc(d.source || '')}</td><th>픽업 셔틀 희망</th><td>${esc(d.shuttle || '미정')}</td></tr>
+        <tr><th>겨울특강 · 원서 북클럽</th><td colspan="3">${esc(interests.length ? interests.join(', ') + ' 관심' : '해당 없음')}</td></tr>
+      </tbody>
+    </table>
+    <div class="ps-consent">개인정보 수집·이용 동의: <b>동의함</b> &nbsp;|&nbsp; 수집 항목: 학생 이름·학교·학년·생년월일·연락처, 보호자 성함·연락처, 레벨테스트 희망 일시, 상담 메모 &nbsp;|&nbsp; 이용 목적: 입학 상담 및 학원 수업 안내(전화·문자) &nbsp;|&nbsp; 보유 기간: 상담 완료 후 6개월 이내 파기</div>
+    <div class="ps-sign">
+      <span>작성일: ${esc(dateKo(kstYmd(d.createdAt)))}</span>
+      <span>보호자 서명: ______________________________ &nbsp;(인)</span>
+    </div>
+    <div class="ps-foot">쏘윌아이영어학원 · 서울 관악구 관악로 287 401호 · Tel 02-875-5756 · blog.naver.com/sowilli_english</div>
+  `;
+}
+function printAdmission(){
+  if (!lastAdmission) return;
+  buildPrintSheet(lastAdmission);
+  toast('인쇄 창을 엽니다 · PDF로 저장하려면 대상을 "PDF로 저장"으로 골라 주세요');
+  setTimeout(() => {
+    try { window.print(); }
+    catch(e){ toast('이 화면에서는 인쇄를 열 수 없습니다. PC 브라우저에서 사용해 주세요.'); }
+  }, 150);
+}
+
+/* ── 제출 · 새로 작성 ── */
+function submitAdmission(e){
+  if (e) e.preventDefault();
+  const d = collectForm();
+  if (!validateForm(d)) return;
+  lastAdmission = Object.assign({}, d, {
+    admissionId: 'adm_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    createdAt: new Date().toISOString()
+  });
+  saveDraft();
+  buildPrintSheet(lastAdmission);
+  renderDone(lastAdmission);
+  document.body.classList.add('is-done');
+  const form = $('admForm'); if (form) form.hidden = true;
+  const done = $('doneSection'); if (done) done.hidden = false;
+  const dn = $('draftNotice'); if (dn) dn.hidden = true;
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(ex){ window.scrollTo(0, 0); }
+  toast('입학원서가 완성되었습니다 · ①번 문구를 복사해 학원으로 보내 주세요');
+}
+function startNewApplication(){
+  lastAdmission = null;
+  document.body.classList.remove('is-done');
+  const form = $('admForm');
+  if (form) { form.hidden = false; form.reset(); }
+  const done = $('doneSection'); if (done) done.hidden = true;
+  const sh = document.querySelector('input[name="shuttle"][value="미정"]'); if (sh) sh.checked = true;
+  try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
+  clearErrors();
+  const dn = $('draftNotice'); if (dn) dn.hidden = true;
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(ex){ window.scrollTo(0, 0); }
+}
+
+/* ── 초기화 ── */
+(function init(){
+  const form = $('admForm');
+  if (form) {
+    form.addEventListener('submit', submitAdmission);
+    form.addEventListener('input', e => {
+      saveDraft();
+      if (e.target && e.target.classList) e.target.classList.remove('invalid');
+      if (e.target && e.target.id === 'f_consent') { const cc = $('consentCard'); if (cc) cc.classList.remove('invalid'); const er = $('err_consent'); if (er) er.textContent = ''; }
+    });
+    form.addEventListener('change', e => {
+      saveDraft();
+      if (e.target && e.target.id === 'f_consent') { const cc = $('consentCard'); if (cc) cc.classList.remove('invalid'); const er = $('err_consent'); if (er) er.textContent = ''; }
+    });
+  }
+  if (restoreDraft()) {
+    const dn = $('draftNotice');
+    if (dn) dn.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>쏘윌아이영어학원 홈페이지</title>
+<meta property="og:site_name" content="쏘윌아이영어학원 홈페이지">
+<style>
+  :root{
+    --bg:#F7F5F0; --surface:#FFFFFF; --surface-2:#F1EDE4; --border:#E3DDD0;
+    --text:#191C23; --text-2:#575D6B; --text-3:#8A909E;
+    --navy:#1B365D; --navy-2:#2B4C7E; --navy-soft:#EAF0F8;
+    --green:#15803D; --green-soft:#DCFCE7;
+    --amber:#B45309; --amber-soft:#FEF3C7;
+    --red:#B91C1C; --red-soft:#FEE2E2;
+    --radius:14px; --shadow:0 1px 3px rgba(20,30,50,.06), 0 8px 24px rgba(20,30,50,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0F1218; --surface:#171C25; --surface-2:#212836; --border:#2C3444;
+      --text:#EEF2F8; --text-2:#A6AFBF; --text-3:#6E7688;
+      --navy:#7FB0F5; --navy-2:#9CC3FA; --navy-soft:rgba(127,176,245,.14);
+      --green:#4ADE80; --green-soft:rgba(74,222,128,.14);
+      --amber:#FBBF24; --amber-soft:rgba(251,191,36,.14);
+      --red:#F87171; --red-soft:rgba(248,113,113,.14);
+      --shadow:0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  button{font-family:inherit}
+
+  /* ── LOCK ─────────────────────────────── */
+  .lock-wrap{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(1200px 700px at 50% -10%, #E8EFF9 0%, var(--bg) 60%);
+    padding:24px;z-index:100;
+  }
+  @media (prefers-color-scheme: dark){
+    .lock-wrap{background:radial-gradient(1200px 700px at 50% -10%, #1B2533 0%, var(--bg) 60%);}
+  }
+  .lock-card{
+    width:100%;max-width:400px;background:var(--surface);border:1px solid var(--border);
+    border-radius:20px;padding:34px 28px 24px;box-shadow:0 24px 60px rgba(20,30,50,.14);text-align:center;
+  }
+  .lock-mark{
+    width:56px;height:56px;border-radius:16px;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px;
+  }
+  @media (prefers-color-scheme: dark){ .lock-mark{color:#0B1120} }
+  .lock-card h1{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
+  .lock-card .lock-sub{font-size:13px;color:var(--text-2);margin:0 0 22px}
+  .lock-card label{display:block;text-align:left;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:6px}
+  .lock-card input{
+    width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--border);
+    background:var(--bg);color:var(--text);font-size:18px;font-weight:700;letter-spacing:.28em;
+    text-align:center;
+  }
+  .lock-card input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft)}
+  .lock-card button[type=submit]{
+    width:100%;margin-top:12px;border:none;background:var(--navy);color:#fff;
+    font-size:15px;font-weight:800;padding:13px;border-radius:11px;cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){ .lock-card button[type=submit]{color:#0B1120} }
+  .lock-card button[type=submit]:disabled{opacity:.55;cursor:default}
+  .lock-err{min-height:18px;font-size:12.5px;font-weight:700;color:var(--red);margin:10px 0 0}
+  .lock-foot{font-size:11.5px;color:var(--text-3);margin:16px 0 0;line-height:1.5}
+
+  /* ── SHELL ────────────────────────────── */
+  .app{max-width:1280px;margin:0 auto;padding:0 20px 60px}
+  .topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--border);margin-bottom:20px}
+  .topbar-inner{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;
+    justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;flex:0 0 auto}
+  @media (prefers-color-scheme: dark){ .brand-mark{color:#0B1120} }
+  .brand-title{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .brand-title span{font-weight:600;color:var(--text-2);font-size:14px}
+  .brand-sub{font-size:12px;color:var(--text-3);margin-top:2px}
+  .topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .month-bar{display:flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--border);
+    border-radius:999px;padding:3px 5px;box-shadow:var(--shadow)}
+  .month-bar button{border:none;background:transparent;color:var(--text-2);font-size:13px;font-weight:800;
+    padding:5px 9px;cursor:pointer;border-radius:999px;transition:.15s}
+  .month-bar button:hover{background:var(--surface-2);color:var(--navy)}
+  .month-label{font-weight:800;font-size:14px;min-width:80px;text-align:center}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);
+    color:var(--text-2);font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:9px;cursor:pointer;
+    transition:.15s;white-space:nowrap}
+  .btn:hover{border-color:var(--navy);color:var(--navy);background:var(--navy-soft)}
+  .btn.danger:hover{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.primary:hover{background:var(--navy-2);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#0B1120} }
+
+  /* ── SUMMARY ──────────────────────────── */
+  .summary-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+  @media (max-width:900px){ .summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:15px 16px;box-shadow:var(--shadow)}
+  .stat-label{font-size:11.5px;color:var(--text-2);font-weight:700;letter-spacing:.01em}
+  .stat-val{font-size:22px;font-weight:800;margin-top:5px;letter-spacing:-.02em}
+  .stat-val.primary{color:var(--navy)}
+  .stat-val.green{color:var(--green)}
+  .stat-val.red{color:var(--red)}
+  .stat-sub{font-size:11.5px;color:var(--text-3);margin-top:3px}
+
+  /* ── TABS ─────────────────────────────── */
+  .tabs{display:inline-flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:12px;margin-bottom:16px}
+  .tab-btn{border:none;background:transparent;color:var(--text-2);font-size:13.5px;font-weight:700;
+    padding:9px 18px;border-radius:9px;cursor:pointer;transition:.15s}
+  .tab-btn:hover{color:var(--navy)}
+  .tab-btn.active{background:var(--surface);color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  .panel{display:none}
+  .panel.active{display:block}
+
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .chip-toggle{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);
+    border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--text);transition:.15s}
+  .chip-toggle:hover{border-color:var(--navy)}
+  .chip-toggle.on{background:var(--navy-soft);border-color:var(--navy);color:var(--navy)}
+  .toolbar-right{margin-left:auto;font-size:12px;color:var(--text-3)}
+
+  /* ── TEACHER CARDS ────────────────────── */
+  .teacher-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  @media (min-width:1200px){ .teacher-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .t-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:15px 16px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+  .t-card:hover{border-color:var(--navy);transform:translateY(-2px);box-shadow:0 6px 20px rgba(27,54,93,.12)}
+  .t-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .t-name{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .t-en{font-size:12px;font-weight:600;color:var(--text-2);margin-left:5px}
+  .t-days{font-size:12px;color:var(--text-2);margin-top:3px}
+  .t-pay{text-align:right;flex:0 0 auto}
+  .t-pay-main{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .t-pay-sub{font-size:11px;color:var(--text-2);margin-top:2px}
+  .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--surface-2);color:var(--text-2)}
+  .badge.special{background:var(--amber-soft);color:var(--amber)}
+  .badge.extra{background:var(--green-soft);color:var(--green)}
+  .badge.minus{background:var(--red-soft);color:var(--red)}
+
+  /* ── TABLE ────────────────────────────── */
+  .table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);margin-top:18px;overflow:hidden}
+  .table-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--border)}
+  .table-head h3{margin:0;font-size:14px;font-weight:800}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:840px}
+  thead th{background:var(--surface-2);color:var(--text-2);font-size:11.5px;font-weight:800;
+    padding:10px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border)}
+  thead th:first-child{text-align:left;padding-left:16px}
+  tbody td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+  tbody td:first-child{text-align:left;padding-left:16px;font-weight:700}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:var(--surface-2)}
+  tbody tr.total-row{background:var(--navy-soft);font-weight:800}
+  tbody tr.total-row td{border-bottom:none;color:var(--navy)}
+  td.muted{color:var(--text-3)}
+  td.neg{color:var(--red)}
+  td.pos{color:var(--green)}
+
+  /* ── BOX ──────────────────────────────── */
+  .box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .box-title{font-size:14px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;
+    align-items:center;gap:10px;flex-wrap:wrap}
+  .box-title .sub{font-size:12px;font-weight:600;color:var(--text-3)}
+
+  .teacher-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .t-pill{border:1px solid var(--border);background:var(--surface);color:var(--text-2);font-size:13px;
+    font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+  .t-pill:hover{border-color:var(--navy);color:var(--navy)}
+  .t-pill.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .t-pill.active{color:#0B1120} }
+
+  .line-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;
+    border-bottom:1px dashed var(--border);font-size:13.5px;gap:10px}
+  .line-row:last-child{border-bottom:none}
+  .line-left{min-width:0}
+  .line-name{font-weight:700}
+  .line-meta{font-size:11.5px;color:var(--text-2);margin-top:1px}
+  .line-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:9px;
+    overflow:hidden;background:var(--surface-2)}
+  .stepper button{border:none;background:transparent;color:var(--text);font-weight:800;width:32px;height:30px;
+    cursor:pointer;font-size:16px;line-height:1;transition:.12s}
+  .stepper button:hover{background:var(--navy-soft);color:var(--navy)}
+  .stepper span{min-width:40px;text-align:center;font-size:12.5px;font-weight:700}
+
+  .quick-grid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .q-btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12.5px;
+    font-weight:700;padding:8px 12px;border-radius:8px;cursor:pointer;transition:.12s}
+  .q-btn:hover{background:var(--navy-soft);border-color:var(--navy);color:var(--navy)}
+  .q-btn.neg:hover{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .form-row-3{display:grid;grid-template-columns:1.2fr .8fr 1.4fr;gap:10px;margin-bottom:10px}
+  @media (max-width:720px){ .form-row,.form-row-3{grid-template-columns:1fr} }
+  label.fld{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:700;color:var(--text-2)}
+  input,select{width:100%;padding:10px 11px;border-radius:9px;border:1px solid var(--border);
+    background:var(--bg);color:var(--text);font-family:inherit;font-size:13.5px}
+  input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft)}
+  .btn-primary{width:100%;border:none;background:var(--navy);color:#fff;font-size:14px;font-weight:800;
+    padding:12px;border-radius:10px;cursor:pointer;transition:.15s}
+  .btn-primary:hover{background:var(--navy-2)}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#0B1120} }
+  .btn-green{width:100%;border:none;background:var(--green);color:#fff;font-size:15px;font-weight:800;
+    padding:13px;border-radius:11px;cursor:pointer;transition:.15s}
+  .btn-green:hover{filter:brightness(1.08)}
+  @media (prefers-color-scheme: dark){ .btn-green{color:#052E16} }
+  .btn-ghost{border:1px solid var(--border);background:transparent;color:var(--text-2);font-size:12px;
+    font-weight:700;padding:7px 11px;border-radius:8px;cursor:pointer;transition:.15s}
+  .btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
+  .del-btn{border:none;background:var(--red-soft);color:var(--red);font-size:11.5px;font-weight:700;
+    padding:5px 9px;border-radius:6px;cursor:pointer}
+  .del-btn:hover{filter:brightness(.95)}
+
+  .detail-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+  @media (min-width:1040px){
+    .detail-grid{grid-template-columns:1.32fr 1fr}
+    .detail-col-right{position:sticky;top:80px}
+  }
+  .settings-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+  @media (min-width:1040px){ .settings-grid{grid-template-columns:1fr 1fr} }
+
+  .slip-preview{border:1px solid var(--border);border-radius:10px;padding:16px;background:var(--bg);font-size:13px}
+  .slip-head{border-bottom:2px solid var(--navy);padding-bottom:9px;margin-bottom:11px;display:flex;
+    justify-content:space-between;align-items:flex-end;gap:10px}
+  .slip-total{margin-top:11px;padding-top:11px;border-top:2px solid var(--navy);display:flex;
+    justify-content:space-between;align-items:center;font-size:17px;font-weight:800;color:var(--navy)}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);
+    background:#191C23;color:#fff;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:700;
+    opacity:0;pointer-events:none;transition:.2s;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hint{font-size:12px;color:var(--text-2);margin-top:8px;line-height:1.55}
+  .empty{font-size:13px;color:var(--text-3);padding:6px 0}
+
+  /* ── ROLE TABS (로그인 역할 분리) ──────── */
+  .role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+  .role-tab{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid var(--border);background:var(--bg);border-radius:12px;padding:11px 8px;cursor:pointer;color:var(--text-2);font-family:inherit;transition:.15s;text-align:center}
+  .role-tab:hover{border-color:var(--navy)}
+  .role-tab.active{border-color:var(--navy);background:var(--navy-soft);color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft)}
+  .role-ico{font-size:20px;line-height:1.1}
+  .role-name{font-size:13.5px;font-weight:800}
+  .role-desc{font-size:10.5px;font-weight:700;color:var(--text-3)}
+  .role-tab.active .role-desc{color:var(--navy)}
+  .lock-links{display:flex;gap:8px;justify-content:center;margin-top:14px;font-size:12px;font-weight:700;flex-wrap:wrap}
+  .lock-links a{color:var(--text-2);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:6px 12px}
+  .lock-links a:hover{border-color:var(--navy);color:var(--navy)}
+
+  /* ── SUB NAV (통합 메뉴) ───────────────── */
+  .subnav{max-width:1280px;margin:0 auto;padding:0 20px 10px;display:flex;gap:6px;flex-wrap:wrap}
+  @media (max-width:720px){ .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} .subnav::-webkit-scrollbar{display:none} }
+  .subnav-link{font-size:12.5px;font-weight:700;color:var(--text-2);text-decoration:none;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 12px;white-space:nowrap}
+  .subnav-link:hover{border-color:var(--navy);color:var(--navy)}
+  .subnav-link.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .subnav-link.active{color:#0B1120} }
+
+  /* ── 급여명세서 공유 ───────────────────── */
+  .slip-actions-row{display:flex;gap:8px;margin-top:8px}
+  .btn-share,.btn-copy{flex:1;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-weight:800;padding:11px 8px;border-radius:10px;cursor:pointer;transition:.15s}
+  .btn-copy:hover{border-color:var(--navy);color:var(--navy);background:var(--navy-soft)}
+  .btn-share{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn-share:hover{background:var(--navy-2);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-share{color:#0B1120} .btn-share:hover{color:#0B1120} }
+
+  /* ── 계약서 · 기본급 자동 계산 ─────────── */
+  .contract-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+  @media (min-width:1000px){ .contract-grid{grid-template-columns:1.35fr 1fr} }
+  .contract-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .contract-actions .btn{flex:1 1 auto;justify-content:center}
+  .contract-actions .btn.primary{flex:1.4 1 auto;padding:10px 14px;font-size:13.5px}
+  .contract-preview{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:13px;position:sticky;top:80px}
+  .ct-line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:12.5px}
+  .ct-line span{color:var(--text-2)}
+  .ct-calc{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--text-2);background:var(--surface-2);border-radius:8px;padding:9px 10px;line-height:1.5}
+  .ct-total{margin-top:10px;padding-top:10px;border-top:2px solid var(--navy);display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .ct-total span{font-size:12px;font-weight:800;color:var(--text-2)}
+  .ct-total b{font-size:20px;color:var(--navy);letter-spacing:-.02em}
+  .ct-total small{font-size:11px;color:var(--text-3);font-weight:700}
+  .ct-apply{margin-top:8px;font-size:12px;color:var(--text-2);font-weight:700}
+  .badge-contract{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;background:var(--navy-soft);color:var(--navy);border:1px solid var(--navy);border-radius:999px;padding:3px 9px}
+</style>
+</head>
+<body>
+
+<!-- ══ 잠금 화면 ══ -->
+<div class="lock-wrap" id="lockScreen">
+  <form class="lock-card" id="lockForm" autocomplete="off">
+    <div class="lock-mark">🏫</div>
+    <h1>쏘윌아이영어학원 홈페이지</h1>
+    <p class="lock-sub">강사 · 관리자 로그인</p>
+    <div class="role-tabs" role="tablist" aria-label="로그인 역할">
+      <button type="button" class="role-tab active" id="roleAdmin" data-role="admin" role="tab" aria-selected="true">
+        <span class="role-ico">👑</span>
+        <span class="role-name">관리자 로그인</span>
+        <span class="role-desc">급여 정산 · 전체 관리</span>
+      </button>
+      <button type="button" class="role-tab" id="roleTeacher" data-role="teacher" role="tab" aria-selected="false">
+        <span class="role-ico">👩‍🏫</span>
+        <span class="role-name">강사 로그인</span>
+        <span class="role-desc">반별 숙제 · Class Report</span>
+      </button>
+    </div>
+    <label for="pinInput" id="pinLabel">관리자 비밀번호</label>
+    <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password"
+           placeholder="••••" maxlength="12" autofocus>
+    <button type="submit" id="unlockBtn">관리자 로그인</button>
+    <p class="lock-err" id="lockErr"></p>
+    <p class="lock-foot" id="lockFoot">강사 명단·시급·시간표는 암호화되어 저장되어 있습니다.<br>비밀번호를 모르면 열리지 않습니다.</p>
+    <div class="lock-links">
+      <a href="../">📅 학원 캘린더</a>
+      <a href="../teachers/">👩‍🏫 선생님 소개</a>
+      <a href="../admission/">📝 웹 입학원서</a>
+    </div>
+  </form>
+</div>
+
+<!-- ══ 본문 ══ -->
+<div id="appShell" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">쏘</div>
+        <div>
+          <div class="brand-title">쏘윌아이영어학원 홈페이지 <span>급여 정산</span></div>
+          <div class="brand-sub" id="calendarInfo">2026년 12월 · 요일별 수업일수 자동 반영</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="month-bar">
+          <button type="button" id="prevMonth" aria-label="이전 달">◀</button>
+          <div class="month-label num" id="monthLabel">2026-12</div>
+          <button type="button" id="nextMonth" aria-label="다음 달">▶</button>
+        </div>
+        <button type="button" class="btn" id="backupBtn">⬇ 백업</button>
+        <button type="button" class="btn" id="restoreBtn">⬆ 불러오기</button>
+        <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+        <button type="button" class="btn danger" id="lockBtn">🔒 잠금</button>
+      </div>
+    </div>
+    <nav class="subnav" aria-label="쏘윌아이영어학원 홈페이지 메뉴">
+      <a class="subnav-link" href="../">📅 캘린더</a>
+      <a class="subnav-link" href="../teachers/">👩‍🏫 선생님 소개</a>
+      <a class="subnav-link" href="../timetable/?mode=teacher">👩‍🏫 반별 일지(강사)</a>
+      <a class="subnav-link active" href="./">💵 급여 계산기(관리자)</a>
+      <a class="subnav-link" href="../timetable/?mode=admin">👑 관리자 총괄</a>
+      <a class="subnav-link" href="../timetable/?tab=students">👩‍🎓 학생 관리</a>
+      <a class="subnav-link" href="../admission/">📝 입학원서</a>
+    </nav>
+  </header>
+
+  <div class="app">
+    <div class="summary-strip">
+      <div class="stat-card">
+        <div class="stat-label">강사 총 지급액 (세전)</div>
+        <div class="stat-val primary num" id="sumGross">0원</div>
+        <div class="stat-sub" id="sumTeachers">8명 기준</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">사업소득세 3.3%</div>
+        <div class="stat-val red num" id="sumTax">0원</div>
+        <div class="stat-sub" id="taxLabel">공제 적용</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">실수령 합계</div>
+        <div class="stat-val green num" id="sumNet">0원</div>
+        <div class="stat-sub">강사별 지급액 합계</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">이달 변동</div>
+        <div class="stat-val num" id="sumExtra">0원</div>
+        <div class="stat-sub" id="extraCount">0건 기록</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="overview">전체 정산</button>
+      <button type="button" class="tab-btn" data-tab="detail">명세서 · PDF</button>
+      <button type="button" class="tab-btn" data-tab="settings">시급 · 조건</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section class="panel active" id="tab-overview">
+      <div class="toolbar">
+        <button type="button" class="chip-toggle on" id="toggleTaxBtn">3.3% 사업소득세 공제</button>
+        <button type="button" class="chip-toggle" id="toggleCalendarBtn">실제 달력 요일수 기준</button>
+        <div class="toolbar-right" id="autosaveTag"></div>
+      </div>
+      <div class="teacher-grid" id="teacherGrid"></div>
+
+      <div class="table-wrap">
+        <div class="table-head">
+          <h3>전체 강사 정산표</h3>
+          <span class="sub" id="tableMonthTag" style="font-size:12px;color:var(--text-3)"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="summaryTable">
+            <thead>
+              <tr>
+                <th>강사</th>
+                <th>튜터링(시간)</th>
+                <th>40분(회)</th>
+                <th>30분(회)</th>
+                <th>70분(회)</th>
+                <th>중등(시간)</th>
+                <th>기본시급(시간)</th>
+                <th>변동</th>
+                <th>세전 지급</th>
+                <th>실수령</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section class="panel" id="tab-detail">
+      <div class="teacher-pills" id="detailPills"></div>
+
+      <div class="detail-grid">
+        <div class="detail-col-left">
+          <div class="box">
+            <div class="box-title">
+              <span id="detailHeader">강사 상세</span>
+              <span class="badge special" id="detailSpecialBadge" style="display:none"></span>
+            </div>
+            <div id="contractNote"></div>
+            <div id="baseBreakdown"></div>
+            <div class="hint">− / + 로 이번 달 실제 수량을 조정할 수 있습니다. 기본 시간표는 그대로 남습니다.</div>
+          </div>
+
+          <div class="box">
+            <div class="box-title">
+              <span>보강 · 대강 · 휴강 빠른 추가</span>
+              <button type="button" class="btn-ghost" id="clearAdjBtn">이달 변동 초기화</button>
+            </div>
+            <div class="quick-grid" id="quickChips"></div>
+            <div class="form-row-3">
+              <label class="fld">항목
+                <select id="adjType">
+                  <option value="tutoring">튜터링 (시간)</option>
+                  <option value="class40">40분 수업 (회)</option>
+                  <option value="class30">30분 수업 (회)</option>
+                  <option value="class70">70분 예비중 (회)</option>
+                  <option value="middle">중등수업 (시간)</option>
+                  <option value="hourly">기본시급 근무 (시간)</option>
+                  <option value="custom">직접 금액 입력 (원)</option>
+                </select>
+              </label>
+              <label class="fld">수량 / 금액
+                <input type="number" step="0.5" id="adjQty" value="1" placeholder="1 또는 -1">
+              </label>
+              <label class="fld">메모 (날짜 · 사유)
+                <input type="text" id="adjMemo" placeholder="예: 12/18 보강">
+              </label>
+            </div>
+            <button type="button" class="btn-primary" id="addAdjBtn">+ 변동 내역 반영하기</button>
+            <div id="adjList" style="margin-top:12px"></div>
+          </div>
+        </div>
+
+        <div class="detail-col-right">
+          <div class="box" style="margin-bottom:0">
+            <div class="box-title">
+              <span>급여명세서 미리보기</span>
+              <span class="num" style="font-size:12px;color:var(--text-2)" id="slipMonthTag"></span>
+            </div>
+            <div class="slip-preview" id="slipPreview"></div>
+            <div class="slip-actions" style="margin-top:12px">
+              <button type="button" class="btn-green" id="downloadPdfBtn">급여명세서 PDF 저장</button>
+              <div class="slip-actions-row">
+                <button type="button" class="btn-share" id="shareSlipBtn">📤 공유하기</button>
+                <button type="button" class="btn-copy" id="copySlipBtn">📋 명세서 텍스트 복사</button>
+              </div>
+            </div>
+            <div class="hint">A4 세로형 · 강사별 특별단가 자동 반영 · 저장 후 인쇄하거나 카톡·문자로 보내세요.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section class="panel" id="tab-settings">
+      <div class="box" id="contractBox">
+        <div class="box-title">
+          <span>📄 강사 계약서 · 기본급 자동 계산</span>
+          <span class="sub">계약 시급·주당 수업 시간·요일을 넣으면 월 기본급이 자동 계산되어 저장됩니다</span>
+        </div>
+        <div class="contract-grid">
+          <div>
+            <div class="form-row">
+              <label class="fld">강사 선택
+                <select id="ctTeacher" onchange="ctFormFor=null; renderContracts()"></select>
+              </label>
+              <label class="fld">계약 유형
+                <select id="ctType" onchange="ctOnInput()">
+                  <option value="hourly">시급제 (계약 시급 × 수업시간)</option>
+                  <option value="monthly">월급제 (월 기본급 고정)</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="fld">계약 시급 (원/시간)<input type="number" id="ctRate" step="100" placeholder="예: 15000" oninput="ctOnInput()"></label>
+              <label class="fld">주당 수업 시간 (시간/주)<input type="number" id="ctWeeklyHours" step="0.5" placeholder="예: 12" oninput="ctOnInput()"></label>
+            </div>
+            <div class="form-row">
+              <label class="fld">주당 수업 횟수 (회/주)<input type="number" id="ctWeeklyCount" step="1" placeholder="예: 4" oninput="ctOnInput()"></label>
+              <label class="fld">1회 수업 시간 (분)<input type="number" id="ctMinutes" step="5" placeholder="예: 50" oninput="ctOnInput()"></label>
+            </div>
+            <div class="form-row">
+              <label class="fld">주당 수업 요일 (월~토)<input type="text" id="ctDays" placeholder="예: 월,수,금" oninput="ctOnInput()"></label>
+              <label class="fld">월 기준 횟수 (회/월 · 선택)<input type="number" id="ctMonthlyCount" step="1" placeholder="비우면 달력 기준 자동" oninput="ctOnInput()"></label>
+            </div>
+            <div class="form-row">
+              <label class="fld">월 기본급 (원) <span id="ctBaseHint" style="font-weight:600;color:var(--text-3)">자동 계산 · 직접 수정 가능</span><input type="number" id="ctBase" step="1000" placeholder="자동 계산값" oninput="ctManualBase=true; ctPreview()"></label>
+              <label class="fld">특강/튜터링 단가 (원/시간)<input type="number" id="ctSpecial" step="500" placeholder="예: 20000" oninput="ctOnInput()"></label>
+            </div>
+            <div class="form-row">
+              <label class="fld">계약일<input type="date" id="ctDate" oninput="ctOnInput()"></label>
+              <label class="fld">급여 반영
+                <select id="ctApply" onchange="ctOnInput()">
+                  <option value="rate">시급제 — 계약 시급을 급여 계산에 적용</option>
+                  <option value="base">월급제 — 월 기본급을 급여 기본급으로 사용</option>
+                  <option value="ref">참고만 (계산 미반영)</option>
+                </select>
+              </label>
+            </div>
+            <label class="fld">메모<input type="text" id="ctMemo" placeholder="예: 2027년 1월부터 적용, 보강 별도" oninput="ctOnInput()"></label>
+            <div class="contract-actions">
+              <button type="button" class="btn primary" id="ctSaveBtn">계약 저장</button>
+              <button type="button" class="btn" id="ctAutoBtn">자동계산값으로 되돌리기</button>
+              <button type="button" class="btn danger" id="ctDelBtn">계약 삭제</button>
+            </div>
+          </div>
+          <div class="contract-preview" id="ctPreview"></div>
+        </div>
+        <div id="contractList" style="margin-top:12px"></div>
+      </div>
+
+      <div class="settings-grid">
+        <div>
+          <div class="box">
+            <div class="box-title">
+              <span>기본 공통 시급 · 단가</span>
+              <button type="button" class="btn-ghost" id="resetDefaultBtn">초기값 복원</button>
+            </div>
+            <div class="form-row">
+              <label class="fld">기본 시급 (원/시간)<input type="number" id="rateHourly" step="100"></label>
+              <label class="fld">공통 튜터링 (원/시간)<input type="number" id="rateTutoring" step="500"></label>
+            </div>
+            <div class="form-row">
+              <label class="fld">40분 수업 (원/회)<input type="number" id="rateClass40" step="100"></label>
+              <label class="fld">30분 수업 (원/회)<input type="number" id="rateClass30" step="100"></label>
+            </div>
+            <div class="form-row">
+              <label class="fld">70분 예비중 (원/회)<input type="number" id="rateClass70" step="100"></label>
+              <label class="fld">중등수업 (원/시간)<input type="number" id="rateMiddle" step="500"></label>
+            </div>
+            <button type="button" class="btn-primary" id="saveRatesBtn">공통 단가 저장</button>
+          </div>
+
+          <div class="box">
+            <div class="box-title"><span>강사 추가</span></div>
+            <div class="form-row">
+              <label class="fld">이름<input type="text" id="newName" placeholder="예: 홍길동"></label>
+              <label class="fld">요일 메모<input type="text" id="newDays" placeholder="예: 화, 목"></label>
+            </div>
+            <div class="form-row">
+              <label class="fld">주간 튜터링 (시간)<input type="number" step="0.5" id="newTut" value="0"></label>
+              <label class="fld">주간 40분수업 (회)<input type="number" step="1" id="newC40" value="0"></label>
+            </div>
+            <div class="form-row">
+              <label class="fld">주간 기본시급 (시간)<input type="number" step="0.5" id="newHr" value="0"></label>
+              <label class="fld">특별 튜터링 단가 (없으면 빈칸)<input type="number" step="500" id="newSpecTut" placeholder="공통 20,000"></label>
+            </div>
+            <button type="button" class="btn-primary" id="addTeacherBtn">강사 추가하기</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title"><span>강사별 특별조건 · 주간 기준 시간표</span></div>
+          <div id="teacherSettingsList"></div>
+          <div class="hint">주간 기준 시간표는 실제 달력의 요일 수만큼 자동으로 곱해집니다. 특별단가는 공통 단가보다 우선합니다.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   암호화된 초기 데이터 (PBKDF2-SHA256 250,000회 → AES-256-GCM)
+   평문 강사 정보는 이 파일 어디에도 없습니다.
+   ══════════════════════════════════════════════════════════ */
+const ENC = {"v": 1, "iter": 250000, "salt": "mh88fVK4EeRvCtMnjEFekA==", "iv": "K3ThCMY/nVKgF+hM", "ct": "IbWQ8yY8E0CNkuTzC1rRxVn6M3koX1zmAuNesSK1hQqU4OtH+tfjIotx2/UbpwnmhGWtHfFX2D0wnxQASyo4v6zo88N44eJ6ds6c8+x/Gt/SnSkM6uOJFJpK7Ms0KxoqzOjs45IfpotbnkFzdWurNGoj49WF9ieoKrlB+rdninUdupaCiJp41IlJIqcLrS+2XY37KKjqoY/pAeQMFEpKVq3FlZS4e3Qe7rtRZlJszeTwLbJHc/QAbZs+kusnM97dK2I3H7Pxxka5CvQSjY7QgvOoZBSsO2P5cbs8vg3drsxqu+Yke3GPpILpCv8/2If/ublQKhcOn249vOY4AEqKqN7H2rLg2ocUTwkEIg10gpEd+ljdjktUKqyOPlbOc5tyG/k4VI+c3p/q1TcW7Dc37qiakiHfyyHd21M2deqC5GshMJQ7yFwdOKMOJKv+s0G2Ph7NJEuSSukhsd7WLD9Zm95xRP4TofErpkRX7qosTwnMgW+0LJNRfYcSlOMNEsltLpHCnkAtumt1LDkb3lPbj9VK1JbJFMGSYxzXSE4aqpjEvRFObUghV51kCCRG+0HAPqQMiEFtbcUby339hoWXlBb/ADXCjf3xHfGAfWIg7Xv9WjSHfn2CWcDMj4xoPQbc3POwLU1KSv4j57BI9p7Mm9T9cdbxic6uboOytG9haZSInnKCaqzXUm1Zn7TYCw2NFo2yET6PMLgQd7x3yfRDHTiuS9LEjmaZ7++dIevrJJFPSJI8/fq+OO+y5snUQlQPhf7VWxOzK3Jf43OVcwB3MDhsSKCfngzf9VW+KqHmZgEkCyB7jxwOZc7n+i42FWp7YMvMYPM3rQG417jxzWyGMqUUF0tI+4HESjDXDqjFyo8+Kb3ZbgVQTqh66mYFSS9NkdJAHjbvIE2KkDKkEySJXmnBHr++YsTFR+iMuNPjHgLkucSCMPpuyrUBUtV7hkTerxlfKXhv99KxsW23f1EbMKEUS6nJkY+eIe2a0CZPO+s5SbpdsEuw/Da9DQhtGm5gCrZdQhWFyB8z6WrTO7CwAyyaoxEiE+zqWrnZmC0pcTBq7Ehrvy0bSPHFrO3tF2iS7807qKPQdVJFV/teqxcVhN5nniCPNiqcXHb+fenZTLdqs4/8O93tA7QnncyQtIHA/KA38+zMmrFeUW3D6QJdA1iOiJ0i8cqHC8rInjpHH3f7urL0wyQCF/VUXz7ZnPG+WWw9OdFjzxhwEK0wSHnusLA9qgzaH6fbQ2HFDrS3T3w1ozUJyAnvrOFTppeuUE7N4xodIKyg4eZ7wgPNDe8Z66gn+kCpDOBPyhRvIdGfauoSCZBluoKftEgYb3x4B07J7PW5YXfu1K6sX7t25q2LOBPzml5iH+Jfy6Dx7+l370kdf/YKM7hj49YzKVmuxH6mgeFsNWFIWydxoc+42kliPm/Fzk03z9S21Qv4tz/QzCuammVvMZAx+HSRsw8mtLFLbeIJ3TgOxRlRklwene68jCH7fLl8qmZsSsftMH6bxluRVPQvEVvLSQ80i5SguB4zuFsOM5Byv6CbprJglf+GCyJoCeEV8C+ooKWwsZ8r9Q1sZqVwKTiCwvZLJTKQRQkXnyYCfLBbzUCWIhRC2dACPc7BsQ7oYTQf4SvjAYwAuegKsczblLliWAma/ThwK7wjdXfxmUs/xJgjdMTBUG0C1F34wAPfv9ySpVdbXq0NCgStc01x3q/Mrl5P6+KmwR/nCQw7mynyLRi2+pKx5Vy3MjgF269wogwZ4lvwLtzS7gyfDFMbZHv5sTVgLP2/k6dISt3u7gQDklkuM2m+ZA7KgnSJdTzYlVvY3iOJhiAPq6fDcPwFkiRg7x5PN/FNIikNwxGKYCj2MLgiWh5mdM4WMAD+m0PVMlXYcVDRE0YEg3J2IjCFCWu4wydhYnPNOOv+MvMSIXpemUs2sxLxjC07zouHI0hlHMFSRCjRrDQZ1FBwSdxf9fDCVyirnbLmbun2UGwA1Yk9UlLik+XHPoiJOelD7KFhEtlhlJ1MP+xeNpIAElftPEmj2X0t/eLqtgv464hbS8BdhJiodq7F+dUZxUifxT/sSGgPEIPLzBnW/bJLX3bhzP9VGJvyASCRx/XaZA5PgddxBThlFmZg2o9w0bZV/46EyfpYHRMjsKSiNgUO6JLMFyQw3cbvPVY7Lvn00iIFFKDMyOjBw0xGMLz+jfM7HaHegUyZ7O0gSFb9wlY8N8WBO3QOtWU7Ct5FtBDvPPap8YJ0TV7F1ORjpCfzCBm7kxPbYjfXySEOlpwniaknf4NuTx8GTym9vlJRe+IAgTMvDr4KsHz9INaEaWAx9GkEiB8LA6/Ne5dMim+MpUY5vvxYxlBnskr+7q7DYEpjgXcPxb+6FdK5O/QvHelqFtKMslRNsoH7L62e9Fsfn2VjZbTKnwkCzL02dRe7nEo/eSZs/pVuXAszOWb3ieUQ6HZX1NnBdyyxR86ri4OmEbsWvk3WAJE5k3E0I9+yDoZAuGekoGQPzM8eK4p9p3MayIDd94ws"};
+
+const STORE_KEY = 'sowill_secure_state_v1';
+const SESSION_KEY = 'sowill_session_key_v1';
+
+const TYPE_LABELS = {
+  tutoring:{ name:'튜터링', unit:'시간' },
+  class40:{ name:'40분 수업', unit:'회' },
+  class30:{ name:'30분 수업', unit:'회' },
+  class70:{ name:'70분 예비중', unit:'회' },
+  middle:{ name:'중등수업', unit:'시간' },
+  hourly:{ name:'기본시급 근무', unit:'시간' },
+  custom:{ name:'기타 정산', unit:'원' }
+};
+const TYPE_ORDER = ['class30','class40','class70','middle','tutoring','hourly'];
+
+/* ── crypto helpers ── */
+function b64ToBuf(b64){
+  const bin = atob(b64);
+  const u = new Uint8Array(bin.length);
+  for (let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+function bufToB64(buf){
+  const bytes = new Uint8Array(buf);
+  let s = '';
+  for (let i=0;i<bytes.length;i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+async function deriveKey(pin, saltB64, iter){
+  const raw = new TextEncoder().encode(pin);
+  const base = await crypto.subtle.importKey('raw', raw, 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name:'PBKDF2', salt:b64ToBuf(saltB64), iterations:iter, hash:'SHA-256' },
+    base, { name:'AES-GCM', length:256 }, true, ['encrypt','decrypt']
+  );
+}
+async function decryptText(key, ivB64, ctB64){
+  const buf = await crypto.subtle.decrypt({ name:'AES-GCM', iv:b64ToBuf(ivB64) }, key, b64ToBuf(ctB64));
+  return new TextDecoder().decode(buf);
+}
+async function encryptText(key, text){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, new TextEncoder().encode(text));
+  return { iv:bufToB64(iv), ct:bufToB64(ct) };
+}
+
+/* ── state ── */
+let CRYPTO_KEY = null;
+let BASE = null;
+let state = null;
+
+function freshState(base){
+  return {
+    month: '2026-12',
+    rates: Object.assign({}, base.rates),
+    teachers: JSON.parse(JSON.stringify(base.teachers)),
+    selectedId: (base.teachers[0] && base.teachers[0].id) || '',
+    useTax: true,
+    useCalendar: true,
+    adj: {},   // { '2026-12': { teacherId: [{type,qty,memo}] } }
+    ovr: {},    // { '2026-12': { teacherId: { type: delta } } }
+    contracts: {}   // { teacherId: { type, rate, weeklyHours, weeklyCount, minutes, days, monthlyCount, base, override, special, date, memo, apply } }
+  };
+}
+
+function monthData(){
+  if (!state.adj[state.month]) state.adj[state.month] = {};
+  if (!state.ovr[state.month]) state.ovr[state.month] = {};
+  return { adj: state.adj[state.month], ovr: state.ovr[state.month] };
+}
+const getAdjustments = () => monthData().adj;
+const getOverrides  = () => monthData().ovr;
+
+let saveTimer = null;
+function saveState(){
+  if (!CRYPTO_KEY || !state) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const enc = await encryptText(CRYPTO_KEY, JSON.stringify(state));
+      localStorage.setItem(STORE_KEY, JSON.stringify(enc));
+      const tag = document.getElementById('autosaveTag');
+      if (tag) tag.textContent = '자동 저장됨 · ' + new Date().toLocaleTimeString('ko-KR', {hour:'2-digit',minute:'2-digit'});
+    } catch(e){ console.warn('save failed', e); }
+  }, 120);
+}
+
+/* ── formatting ── */
+function won(n){
+  const r = Math.round(Number(n) || 0);
+  return r.toLocaleString('ko-KR') + '원';
+}
+function qtyLabel(q, unit){
+  const r = Math.round(q * 100) / 100;
+  return r.toLocaleString('ko-KR') + unit;
+}
+let toastTimer = null;
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ── 계산 ── */
+function getWeekdayCounts(ym){
+  if (!state.useCalendar) return { 1:4, 2:4, 3:4, 4:4, 5:4 };
+  const [y, m] = ym.split('-').map(Number);
+  const counts = { 1:0, 2:0, 3:0, 4:0, 5:0 };
+  const daysInMonth = new Date(y, m, 0).getDate();
+  for (let d=1; d<=daysInMonth; d++){
+    const dow = new Date(y, m-1, d).getDay();
+    if (dow >= 1 && dow <= 5) counts[dow]++;
+  }
+  return counts;
+}
+function getEffectiveRate(teacher, type){
+  if (type === 'custom') return 1;
+  const ct = (state && state.contracts) ? state.contracts[teacher.id] : null;
+  if (ct && ct.apply !== 'ref'){
+    if (type === 'hourly' && ct.apply === 'rate' && ct.type === 'hourly' && Number(ct.rate) > 0) return Number(ct.rate);
+    if (type === 'tutoring' && Number(ct.special) > 0) return Number(ct.special);
+  }
+  if (teacher.special && teacher.special[type] != null) return Number(teacher.special[type]);
+  return Number(state.rates[type] || 0);
+}
+function calcTeacher(teacher){
+  const counts = getWeekdayCounts(state.month);
+  const overrides = getOverrides()[teacher.id] || {};
+  const baseQty = { tutoring:0, class40:0, class30:0, class70:0, middle:0, hourly:0 };
+
+  Object.keys(teacher.daySchedule || {}).forEach(dowStr => {
+    const dow = Number(dowStr);
+    const mult = counts[dow] || 0;
+    const sched = teacher.daySchedule[dowStr] || {};
+    Object.keys(sched).forEach(k => {
+      baseQty[k] = (baseQty[k] || 0) + Number(sched[k]) * mult;
+    });
+  });
+
+  const ct = (state && state.contracts) ? state.contracts[teacher.id] : null;
+  const ctBase = ct ? ctCalcBase(ct, state.month) : 0;
+  const useContractBase = !!(ct && ct.apply === 'base' && ctBase > 0);
+
+  const lines = [];
+  let baseTotal = 0;
+  if (useContractBase){
+    baseTotal = ctBase;
+    lines.push({ type:'contract', label:'계약 기본급 (월)', unit:'월', qty:1, baseQty:1, delta:0, rate:ctBase, amt:ctBase,
+      isSpecial:false, isContract:true });
+  } else {
+  TYPE_ORDER.forEach(type => {
+    const rawQ = baseQty[type] || 0;
+    const delta = Number(overrides[type] || 0);
+    const finalQ = Math.max(0, rawQ + delta);
+    if (finalQ > 0 || rawQ > 0 || delta !== 0){
+      const rate = getEffectiveRate(teacher, type);
+      const amt = Math.round(finalQ * rate);
+      baseTotal += amt;
+      lines.push({
+        type, label:TYPE_LABELS[type].name, unit:TYPE_LABELS[type].unit,
+        qty:finalQ, baseQty:rawQ, delta, rate, amt,
+        isSpecial: !!(teacher.special && teacher.special[type] != null)
+      });
+    }
+  });
+  if (ct && ct.apply === 'rate' && ctBase > 0 && !lines.length){
+    baseTotal += ctBase;
+    lines.push({ type:'contract', label:'계약 기본급 (기준)', unit:'월', qty:1, baseQty:1, delta:0, rate:ctBase, amt:ctBase,
+      isSpecial:false, isContract:true });
+  }
+  }
+
+  const adjs = getAdjustments()[teacher.id] || [];
+  let adjTotal = 0;
+  const adjLines = adjs.map(item => {
+    const rate = item.type === 'custom' ? 1 : getEffectiveRate(teacher, item.type);
+    const amt = Math.round(Number(item.qty) * rate);
+    adjTotal += amt;
+    return Object.assign({}, item, { rate, amt });
+  });
+
+  const gross = baseTotal + adjTotal;
+  const tax = state.useTax ? Math.round(gross * 0.033) : 0;
+  const net = gross - tax;
+  return { lines, adjLines, baseTotal, adjTotal, gross, tax, net, contractBase: ctBase };
+}
+
+/* ── 렌더 ── */
+function renderAll(){
+  if (!state) return;
+  const counts = getWeekdayCounts(state.month);
+  document.getElementById('monthLabel').textContent = state.month;
+  document.getElementById('calendarInfo').textContent = state.useCalendar
+    ? `${state.month} 실제 달력 (월${counts[1]} · 화${counts[2]} · 수${counts[3]} · 목${counts[4]} · 금${counts[5]}일)`
+    : `${state.month} 고정 4주 기준`;
+  document.getElementById('tableMonthTag').textContent = state.month + ' 기준';
+
+  const taxBtn = document.getElementById('toggleTaxBtn');
+  taxBtn.classList.toggle('on', state.useTax);
+  taxBtn.textContent = state.useTax ? '3.3% 사업소득세 공제' : '3.3% 공제 안 함 (세전 지급)';
+  const calBtn = document.getElementById('toggleCalendarBtn');
+  calBtn.classList.toggle('on', state.useCalendar);
+  calBtn.textContent = state.useCalendar ? '실제 달력 요일수 기준' : '고정 4주 기준';
+
+  let totalGross = 0, totalNet = 0, totalTax = 0, totalExtra = 0, extraCnt = 0;
+  const grid = document.getElementById('teacherGrid');
+  grid.innerHTML = '';
+
+  state.teachers.forEach(t => {
+    const res = calcTeacher(t);
+    totalGross += res.gross;
+    totalNet += res.net;
+    totalTax += res.tax;
+    totalExtra += res.adjTotal;
+    extraCnt += res.adjLines.length;
+
+    const card = document.createElement('div');
+    card.className = 't-card';
+    card.onclick = () => {
+      state.selectedId = t.id;
+      saveState();
+      switchTab('detail');
+      renderDetail();
+      window.scrollTo({ top:0, behavior:'smooth' });
+    };
+    const specialBadge = t.specialNote ? `<span class="badge special">★ ${esc(t.specialNote)}</span>` : '';
+    const ctCard = getContract(t);
+    const contractBadge = ctCard ? `<span class="badge-contract">📄 ${ctCard.type === 'monthly' ? '월급제' : '시급 ' + won(ctCard.rate)} · 월 ${won(ctCalcBase(ctCard, state.month))}</span>` : '';
+    const extraBadge = res.adjTotal !== 0
+      ? `<span class="badge ${res.adjTotal > 0 ? 'extra':'minus'}">${res.adjTotal > 0 ? '+':''}${won(res.adjTotal)} (${res.adjLines.length}건)</span>`
+      : '';
+    card.innerHTML = `
+      <div class="t-top">
+        <div>
+          <div class="t-name">${esc(t.name)}${t.en ? `<span class="t-en">${esc(t.en)}</span>` : ''}</div>
+          <div class="t-days">${esc(t.daysLabel || '')}</div>
+        </div>
+        <div class="t-pay">
+          <div class="t-pay-main num">${won(state.useTax ? res.net : res.gross)}</div>
+          <div class="t-pay-sub num">${state.useTax ? '세전 ' + won(res.gross) : '공제 전'}</div>
+        </div>
+      </div>
+      <div class="badges">${specialBadge}${contractBadge}${extraBadge}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.getElementById('sumGross').textContent = won(totalGross);
+  document.getElementById('sumNet').textContent = won(totalNet);
+  document.getElementById('sumTax').textContent = '-' + won(totalTax);
+  document.getElementById('sumExtra').textContent = (totalExtra > 0 ? '+' : '') + won(totalExtra);
+  document.getElementById('sumTeachers').textContent = `${state.teachers.length}명 기준`;
+  document.getElementById('taxLabel').textContent = state.useTax ? '공제 적용' : '공제 미적용';
+  document.getElementById('extraCount').textContent = `${extraCnt}건 변동`;
+
+  renderTable();
+  renderDetail();
+  renderSettings();
+}
+
+function renderTable(){
+  const body = document.getElementById('summaryTableBody');
+  body.innerHTML = '';
+  let sum = { tutoring:0, class40:0, class30:0, class70:0, middle:0, hourly:0, adj:0, gross:0, net:0 };
+
+  state.teachers.forEach(t => {
+    const res = calcTeacher(t);
+    const q = {};
+    res.lines.forEach(l => { q[l.type] = l.qty; });
+    sum.tutoring += q.tutoring || 0;
+    sum.class40 += q.class40 || 0;
+    sum.class30 += q.class30 || 0;
+    sum.class70 += q.class70 || 0;
+    sum.middle += q.middle || 0;
+    sum.hourly += q.hourly || 0;
+    sum.adj += res.adjTotal;
+    sum.gross += res.gross;
+    sum.net += res.net;
+
+    const tr = document.createElement('tr');
+    tr.style.cursor = 'pointer';
+    tr.onclick = () => { state.selectedId = t.id; saveState(); switchTab('detail'); renderDetail(); };
+    tr.innerHTML = `
+      <td>${esc(t.name)}</td>
+      <td class="${q.tutoring ? '' : 'muted'} num">${q.tutoring ? qtyLabel(q.tutoring,'') : '-'}</td>
+      <td class="${q.class40 ? '' : 'muted'} num">${q.class40 ? qtyLabel(q.class40,'') : '-'}</td>
+      <td class="${q.class30 ? '' : 'muted'} num">${q.class30 ? qtyLabel(q.class30,'') : '-'}</td>
+      <td class="${q.class70 ? '' : 'muted'} num">${q.class70 ? qtyLabel(q.class70,'') : '-'}</td>
+      <td class="${q.middle ? '' : 'muted'} num">${q.middle ? qtyLabel(q.middle,'') : '-'}</td>
+      <td class="${q.hourly ? '' : 'muted'} num">${q.hourly ? qtyLabel(q.hourly,'') : '-'}</td>
+      <td class="num ${res.adjTotal > 0 ? 'pos' : (res.adjTotal < 0 ? 'neg' : 'muted')}">${res.adjTotal ? (res.adjTotal > 0 ? '+':'') + won(res.adjTotal) : '-'}</td>
+      <td class="num">${won(res.gross)}</td>
+      <td class="num" style="font-weight:800;color:var(--navy)">${won(state.useTax ? res.net : res.gross)}</td>
+    `;
+    body.appendChild(tr);
+  });
+
+  const tr = document.createElement('tr');
+  tr.className = 'total-row';
+  tr.innerHTML = `
+    <td>합계</td>
+    <td class="num">${qtyLabel(sum.tutoring,'')}</td>
+    <td class="num">${sum.class40 || '-'}</td>
+    <td class="num">${sum.class30 || '-'}</td>
+    <td class="num">${sum.class70 || '-'}</td>
+    <td class="num">${sum.middle || '-'}</td>
+    <td class="num">${qtyLabel(sum.hourly,'')}</td>
+    <td class="num">${sum.adj ? (sum.adj > 0 ? '+':'') + won(sum.adj) : '-'}</td>
+    <td class="num">${won(sum.gross)}</td>
+    <td class="num">${won(state.useTax ? sum.net : sum.gross)}</td>
+  `;
+  body.appendChild(tr);
+}
+
+function renderDetail(){
+  if (!state.teachers.length) return;
+  if (!state.teachers.find(t => t.id === state.selectedId)) state.selectedId = state.teachers[0].id;
+  const teacher = state.teachers.find(t => t.id === state.selectedId);
+  if (!teacher) return;
+
+  const pills = document.getElementById('detailPills');
+  pills.innerHTML = '';
+  state.teachers.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 't-pill' + (t.id === teacher.id ? ' active' : '');
+    b.textContent = t.name;
+    b.onclick = () => { state.selectedId = t.id; saveState(); renderDetail(); };
+    pills.appendChild(b);
+  });
+
+  document.getElementById('detailHeader').textContent =
+    `${teacher.name}${teacher.en ? ' (' + teacher.en + ')' : ''} · ${teacher.daysLabel || ''}`;
+  const sb = document.getElementById('detailSpecialBadge');
+  if (teacher.specialNote){ sb.style.display = 'inline-block'; sb.textContent = teacher.specialNote; }
+  else sb.style.display = 'none';
+
+  const res = calcTeacher(teacher);
+  const ctInfo = getContract(teacher);
+  const cnEl = document.getElementById('contractNote');
+  if (cnEl){
+    cnEl.innerHTML = ctInfo
+      ? `<div class="hint" style="margin:0 0 10px">📄 계약서: ${ctInfo.type === 'monthly' ? '월급제' : '시급제 ' + won(ctInfo.rate) + '/시간'} · 월 기본급 <b>${won(ctCalcBase(ctInfo, state.month))}</b> · 반영: ${ctInfo.apply === 'base' ? '월 기본급 사용' : (ctInfo.apply === 'rate' ? '계약 시급 적용' : '참고만')}${ctInfo.date ? ' · 계약일 ' + esc(ctInfo.date) : ''}${ctInfo.memo ? ' · ' + esc(ctInfo.memo) : ''}</div>`
+      : '';
+  }
+  const baseEl = document.getElementById('baseBreakdown');
+  baseEl.innerHTML = '';
+  if (!res.lines.length){
+    baseEl.innerHTML = '<div class="empty">등록된 기본 시간표 항목이 없습니다.</div>';
+  } else {
+    res.lines.forEach(l => {
+      const row = document.createElement('div');
+      row.className = 'line-row';
+      if (l.isContract){
+        row.innerHTML = `
+          <div class="line-left">
+            <div class="line-name">${l.label} <span class="badge-contract">계약서</span></div>
+            <div class="line-meta num">${won(l.rate)}/월 · 계약서에서 자동 반영</div>
+          </div>
+          <div class="line-right">
+            <div class="num" style="font-weight:800;min-width:92px;text-align:right">${won(l.amt)}</div>
+          </div>
+        `;
+        baseEl.appendChild(row);
+        return;
+      }
+      const step = l.type.startsWith('class') ? 1 : 0.5;
+      row.innerHTML = `
+        <div class="line-left">
+          <div class="line-name">${l.label} ${l.isSpecial ? '<span style="color:var(--amber);font-size:11px;font-weight:800">★특별단가</span>' : ''}</div>
+          <div class="line-meta num">${won(l.rate)}/${l.unit} · 기본 ${qtyLabel(l.baseQty, l.unit)}${l.delta ? ` (${l.delta > 0 ? '+' : ''}${l.delta})` : ''}</div>
+        </div>
+        <div class="line-right">
+          <div class="stepper">
+            <button type="button" data-step="-${step}" data-type="${l.type}" aria-label="감소">−</button>
+            <span class="num">${Math.round(l.qty * 10) / 10}</span>
+            <button type="button" data-step="${step}" data-type="${l.type}" aria-label="증가">+</button>
+          </div>
+          <div class="num" style="font-weight:800;min-width:92px;text-align:right">${won(l.amt)}</div>
+        </div>
+      `;
+      row.querySelectorAll('button[data-step]').forEach(btn => {
+        btn.onclick = () => {
+          const ovr = getOverrides();
+          if (!ovr[teacher.id]) ovr[teacher.id] = {};
+          ovr[teacher.id][l.type] = Math.round(((ovr[teacher.id][l.type] || 0) + Number(btn.dataset.step)) * 100) / 100;
+          saveState();
+          renderAll();
+        };
+      });
+      baseEl.appendChild(row);
+    });
+  }
+
+  const qc = document.getElementById('quickChips');
+  qc.innerHTML = '';
+  [
+    { label:`+ 튜터링 1시간 (${won(getEffectiveRate(teacher,'tutoring'))})`, type:'tutoring', qty:1, memo:'보강 튜터링' },
+    { label:`+ 40분 수업 (${won(getEffectiveRate(teacher,'class40'))})`, type:'class40', qty:1, memo:'보강 40분' },
+    { label:`+ 30분 수업 (${won(getEffectiveRate(teacher,'class30'))})`, type:'class30', qty:1, memo:'보강 30분' },
+    { label:`+ 70분 예비중 (${won(getEffectiveRate(teacher,'class70'))})`, type:'class70', qty:1, memo:'보강 70분' },
+    { label:`+ 중등 1시간 (${won(getEffectiveRate(teacher,'middle'))})`, type:'middle', qty:1, memo:'보강 중등' },
+    { label:`+ 기본시급 1시간 (${won(getEffectiveRate(teacher,'hourly'))})`, type:'hourly', qty:1, memo:'추가 근무' },
+    { label:`− 튜터링 1시간 (휴강)`, type:'tutoring', qty:-1, memo:'휴강/결강', neg:true },
+    { label:`− 40분 수업 (휴강)`, type:'class40', qty:-1, memo:'휴강/결강', neg:true }
+  ].forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'q-btn' + (c.neg ? ' neg' : '');
+    b.textContent = c.label;
+    b.onclick = () => addAdjustment(teacher.id, c.type, c.qty, c.memo);
+    qc.appendChild(b);
+  });
+
+  const adjEl = document.getElementById('adjList');
+  adjEl.innerHTML = '';
+  if (!res.adjLines.length){
+    adjEl.innerHTML = '<div class="empty">이번 달 변동 내역이 없습니다.</div>';
+  }
+  res.adjLines.forEach((a, idx) => {
+    const r = document.createElement('div');
+    r.className = 'line-row';
+    r.innerHTML = `
+      <div class="line-left">
+        <div class="line-name">${TYPE_LABELS[a.type].name} ${a.type === 'custom' ? won(a.qty) : '(' + qtyLabel(a.qty, TYPE_LABELS[a.type].unit) + ')'}</div>
+        <div class="line-meta">${esc(a.memo || '메모 없음')}</div>
+      </div>
+      <div class="line-right">
+        <span class="num" style="font-weight:800;color:${a.amt >= 0 ? 'var(--green)' : 'var(--red)'}">${a.amt >= 0 ? '+' : ''}${won(a.amt)}</span>
+        <button type="button" class="del-btn">삭제</button>
+      </div>
+    `;
+    r.querySelector('.del-btn').onclick = () => {
+      const adjs = getAdjustments();
+      if (adjs[teacher.id]){ adjs[teacher.id].splice(idx, 1); saveState(); renderAll(); }
+    };
+    adjEl.appendChild(r);
+  });
+
+  document.getElementById('slipMonthTag').textContent = state.month;
+  const allRows = [].concat(
+    res.lines.map(l => `<div class="line-row"><span>${l.label} (${qtyLabel(l.qty, l.unit)} × ${won(l.rate)})</span><span class="num" style="font-weight:700">${won(l.amt)}</span></div>`),
+    res.adjLines.map(a => `<div class="line-row"><span>[변동] ${esc(a.memo || TYPE_LABELS[a.type].name)} (${a.type === 'custom' ? '직접입력' : qtyLabel(a.qty, TYPE_LABELS[a.type].unit)})</span><span class="num" style="font-weight:700">${a.amt >= 0 ? '+' : ''}${won(a.amt)}</span></div>`)
+  );
+  document.getElementById('slipPreview').innerHTML = `
+    <div class="slip-head">
+      <div>
+        <div style="font-size:15px;font-weight:800;color:var(--navy)">쏘윌아이영어학원 급여명세서</div>
+        <div style="font-size:12px;color:var(--text-2);margin-top:2px">대상: ${esc(teacher.name)} 강사님 · ${state.month}</div>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);white-space:nowrap">발행일 ${new Date().toISOString().slice(0,10)}</div>
+    </div>
+    ${allRows.join('') || '<div class="empty">지급 내역 없음</div>'}
+    <div class="line-row" style="margin-top:6px"><span>지급 총액 (세전)</span><span class="num" style="font-weight:700">${won(res.gross)}</span></div>
+    ${state.useTax ? `<div class="line-row"><span>사업소득세 (3.3%)</span><span class="num" style="color:var(--red)">-${won(res.tax)}</span></div>` : ''}
+    <div class="slip-total"><span>실수령액</span><span class="num">${won(res.net)}</span></div>
+  `;
+}
+
+function renderSettings(){
+  document.getElementById('rateHourly').value = state.rates.hourly;
+  document.getElementById('rateTutoring').value = state.rates.tutoring;
+  document.getElementById('rateClass40').value = state.rates.class40;
+  document.getElementById('rateClass30').value = state.rates.class30;
+  document.getElementById('rateClass70').value = state.rates.class70;
+  document.getElementById('rateMiddle').value = state.rates.middle;
+
+  const list = document.getElementById('teacherSettingsList');
+  list.innerHTML = '';
+  state.teachers.forEach((t, idx) => {
+    const div = document.createElement('div');
+    div.className = 'line-row';
+    div.innerHTML = `
+      <div class="line-left">
+        <div class="line-name">${esc(t.name)} <span style="font-size:12px;color:var(--text-3);font-weight:600">(${esc(t.daysLabel || '요일 미지정')})</span></div>
+        <div class="line-meta">${esc(t.specialNote || '공통 시급/단가 적용')}</div>
+      </div>
+      <div class="line-right"><button type="button" class="del-btn">삭제</button></div>
+    `;
+    div.querySelector('.del-btn').onclick = () => {
+      if (!confirm(`${t.name} 강사를 목록에서 삭제할까요?`)) return;
+      state.teachers.splice(idx, 1);
+      saveState();
+      showToast(`${t.name} 강사를 삭제했습니다`);
+      renderAll();
+    };
+    list.appendChild(div);
+  });
+  renderContracts();
+}
+
+
+/* ══ 계약서 · 기본급 자동 계산 ══ */
+let ctManualBase = false;
+let ctFormFor = null;
+
+function getContract(teacher){
+  return (state && state.contracts && state.contracts[teacher.id]) || null;
+}
+function ctParseDays(s){
+  const map = { '일':0, '월':1, '화':2, '수':3, '목':4, '금':5, '토':6 };
+  const out = [];
+  String(s || '').split('').forEach(ch => { if (ch in map && out.indexOf(map[ch]) < 0) out.push(map[ch]); });
+  return out;
+}
+function ctWeeksForMonth(ym, days){
+  if (!days.length) return 52 / 12;
+  const [y, m] = ym.split('-').map(Number);
+  const cnt = {};
+  const dim = new Date(y, m, 0).getDate();
+  for (let d = 1; d <= dim; d++){
+    const dow = new Date(y, m - 1, d).getDay();
+    cnt[dow] = (cnt[dow] || 0) + 1;
+  }
+  let total = 0;
+  days.forEach(dw => { total += (cnt[dw] || 0); });
+  return total / days.length;
+}
+function ctCalcBase(ct, ym){
+  if (!ct) return 0;
+  if (ct.override != null && Number(ct.override) > 0) return Math.round(Number(ct.override));
+  if (ct.type === 'monthly') return Math.round(Number(ct.base) || 0);
+  const rate = Number(ct.rate) || 0;
+  if (!rate) return 0;
+  let hours = 0;
+  if (Number(ct.monthlyCount) > 0 && Number(ct.minutes) > 0){
+    hours = Number(ct.monthlyCount) * Number(ct.minutes) / 60;
+  } else if (Number(ct.monthlyCount) > 0 && Number(ct.weeklyHours) > 0 && Number(ct.weeklyCount) > 0){
+    hours = Number(ct.weeklyHours) * (Number(ct.monthlyCount) / Number(ct.weeklyCount));
+  } else {
+    let wh = Number(ct.weeklyHours) || 0;
+    if (!wh && Number(ct.weeklyCount) > 0 && Number(ct.minutes) > 0) wh = Number(ct.weeklyCount) * Number(ct.minutes) / 60;
+    hours = wh * ctWeeksForMonth(ym, ctParseDays(ct.days));
+  }
+  return Math.round(rate * hours);
+}
+function ctReadForm(){
+  return {
+    type: document.getElementById('ctType').value,
+    rate: Number(document.getElementById('ctRate').value) || 0,
+    weeklyHours: Number(document.getElementById('ctWeeklyHours').value) || 0,
+    weeklyCount: Number(document.getElementById('ctWeeklyCount').value) || 0,
+    minutes: Number(document.getElementById('ctMinutes').value) || 0,
+    days: document.getElementById('ctDays').value.trim(),
+    monthlyCount: Number(document.getElementById('ctMonthlyCount').value) || 0,
+    base: Number(document.getElementById('ctBase').value) || 0,
+    special: Number(document.getElementById('ctSpecial').value) || 0,
+    date: document.getElementById('ctDate').value,
+    apply: document.getElementById('ctApply').value,
+    memo: document.getElementById('ctMemo').value.trim()
+  };
+}
+function ctSummaryLine(ct){
+  const parts = [];
+  if (ct.type === 'monthly'){
+    parts.push('월급제');
+    parts.push('월 기본급 ' + won(ct.base));
+  } else {
+    parts.push('시급제 ' + won(ct.rate) + '/시간');
+    if (ct.weeklyHours) parts.push('주 ' + ct.weeklyHours + '시간');
+    else if (ct.weeklyCount || ct.minutes) parts.push('주 ' + (ct.weeklyCount || 1) + '회' + (ct.minutes ? ' × ' + ct.minutes + '분' : ''));
+    if (ct.days) parts.push(ct.days);
+    if (ct.monthlyCount) parts.push('월 ' + ct.monthlyCount + '회');
+  }
+  if (ct.special) parts.push('특강/튜터링 ' + won(ct.special));
+  parts.push(ct.apply === 'base' ? '기본급으로 사용' : (ct.apply === 'rate' ? '계약 시급 적용' : '참고만'));
+  if (ct.date) parts.push('계약일 ' + ct.date);
+  return parts.join(' · ');
+}
+function ctPreview(){
+  const f = ctReadForm();
+  const el = document.getElementById('ctPreview');
+  const baseEl = document.getElementById('ctBase');
+  const auto = ctCalcBase(Object.assign({}, f, { override: null }), state.month);
+  if (f.type === 'hourly' && !ctManualBase && baseEl){
+    baseEl.value = auto || '';
+    f.base = auto;
+  }
+  if (!el) return;
+  const finalBase = f.type === 'monthly' ? f.base : (ctManualBase ? f.base : auto);
+  let calcText = '';
+  if (f.type === 'hourly'){
+    const days = ctParseDays(f.days);
+    const weeks = ctWeeksForMonth(state.month, days);
+    if (Number(f.monthlyCount) > 0 && Number(f.minutes) > 0){
+      calcText = `${won(f.rate)} × ${f.monthlyCount}회 × ${f.minutes}분 = ${won(auto)}`;
+    } else if (Number(f.monthlyCount) > 0 && f.weeklyHours > 0 && f.weeklyCount > 0){
+      calcText = `${won(f.rate)} × ${f.weeklyHours}시간 × ${f.monthlyCount}회/${f.weeklyCount}회 = ${won(auto)}`;
+    } else {
+      let wh = f.weeklyHours || (f.weeklyCount > 0 && f.minutes > 0 ? (f.weeklyCount * f.minutes / 60) : 0);
+      calcText = `${won(f.rate)} × 주 ${Math.round(wh * 100) / 100}시간 × ${state.month} ${Math.round(weeks * 100) / 100}주 = ${won(auto)}`;
+    }
+  } else {
+    calcText = `월급제 — 월 기본급 ${won(f.base)}`;
+  }
+  el.innerHTML = `
+    <div style="font-size:13px;font-weight:800;margin-bottom:6px">📄 계약서 미리보기 · ${state.month}</div>
+    <div class="ct-line"><span>계약 유형</span><b>${f.type === 'monthly' ? '월급제' : '시급제'}</b></div>
+    ${f.date ? `<div class="ct-line"><span>계약일</span><b>${esc(f.date)}</b></div>` : ''}
+    ${f.days ? `<div class="ct-line"><span>주당 수업 요일</span><b>${esc(f.days)}</b></div>` : ''}
+    ${f.type === 'hourly' ? `<div class="ct-line"><span>계약 시급</span><b>${won(f.rate)}/시간</b></div>` : ''}
+    ${f.special ? `<div class="ct-line"><span>특강/튜터링 단가</span><b>${won(f.special)}/시간</b></div>` : ''}
+    <div class="ct-calc">${esc(calcText)}</div>
+    <div class="ct-total"><span>월 기본급</span><b class="num">${won(finalBase)}</b><small>${f.type === 'monthly' ? '월급제 입력값' : (ctManualBase ? '직접 입력값' : '자동 계산')}</small></div>
+    <div class="ct-apply">급여 반영: ${f.apply === 'base' ? '월급제 — 월 기본급을 급여 기본급으로 사용' : (f.apply === 'rate' ? '시급제 — 계약 시급을 급여 계산에 적용' : '참고만 (계산 미반영)')}</div>
+    ${f.memo ? `<div class="ct-apply">메모: ${esc(f.memo)}</div>` : ''}
+  `;
+}
+function ctOnInput(){
+  const tyEl = document.getElementById('ctType');
+  const apEl = document.getElementById('ctApply');
+  if (tyEl && apEl && tyEl.value === 'monthly' && apEl.value === 'rate') apEl.value = 'base';
+  ctPreview();
+}
+function ctFillForm(id){
+  const t = state.teachers.find(x => x.id === id);
+  const ct = t ? getContract(t) : null;
+  ctFormFor = id || null;
+  const set = (k, v) => { const el = document.getElementById(k); if (el) el.value = v; };
+  set('ctType', ct ? ct.type : 'hourly');
+  set('ctRate', ct ? (ct.rate || '') : '');
+  set('ctWeeklyHours', ct ? (ct.weeklyHours || '') : '');
+  set('ctWeeklyCount', ct ? (ct.weeklyCount || '') : '');
+  set('ctMinutes', ct ? (ct.minutes || '') : '');
+  set('ctDays', ct ? (ct.days || '') : '');
+  set('ctMonthlyCount', ct ? (ct.monthlyCount || '') : '');
+  set('ctSpecial', ct ? (ct.special || '') : '');
+  set('ctDate', ct ? (ct.date || '') : new Date().toISOString().slice(0, 10));
+  set('ctApply', ct ? (ct.apply || 'rate') : (ct && ct.type === 'monthly' ? 'base' : 'rate'));
+  set('ctMemo', ct ? (ct.memo || '') : '');
+  ctManualBase = !!(ct && ct.override != null && Number(ct.override) > 0);
+  set('ctBase', ct ? (ct.override != null ? ct.override : (ct.base || '')) : '');
+  ctPreview();
+}
+function renderContracts(){
+  const sel = document.getElementById('ctTeacher');
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = state.teachers.map(t => `<option value="${t.id}">${esc(t.name)}${t.en ? ' (' + esc(t.en) + ')' : ''}</option>`).join('');
+  if (cur && state.teachers.some(t => t.id === cur)) sel.value = cur;
+  if (ctFormFor !== sel.value) ctFillForm(sel.value);
+  else ctPreview();
+  const list = document.getElementById('contractList');
+  if (!list) return;
+  const rows = state.teachers.filter(t => getContract(t)).map(t => {
+    const ct = getContract(t);
+    const base = ctCalcBase(ct, state.month);
+    const typeTxt = ct.type === 'monthly' ? '월급제' : '시급제';
+    return `<div class="line-row">
+      <div class="line-left">
+        <div class="line-name">${esc(t.name)}${t.en ? ' <span style="font-size:12px;color:var(--text-3);font-weight:600">' + esc(t.en) + '</span>' : ''} <span class="badge-contract">${typeTxt}</span></div>
+        <div class="line-meta">${esc(ctSummaryLine(ct))}</div>
+      </div>
+      <div class="line-right">
+        <span class="num" style="font-weight:800">월 ${won(base)}</span>
+        <button type="button" class="btn-ghost" data-load="${esc(t.id)}">불러오기</button>
+        <button type="button" class="del-btn" data-del="${esc(t.id)}">삭제</button>
+      </div>
+    </div>`;
+  }).join('');
+  list.innerHTML = rows || '<div class="empty">아직 저장한 계약서가 없습니다. 위에서 강사를 고르고 계약 내용을 입력한 뒤 [계약 저장]을 누르세요.</div>';
+  list.querySelectorAll('button[data-load]').forEach(b => { b.onclick = () => { sel.value = b.dataset.load; ctFormFor = null; renderContracts(); }; });
+  list.querySelectorAll('button[data-del]').forEach(b => { b.onclick = () => {
+    if (!confirm('이 계약서를 삭제할까요? (급여 계산은 계약서 없이 시간표 기준으로 돌아갑니다)')) return;
+    delete state.contracts[b.dataset.del];
+    saveState();
+    ctFormFor = null;
+    showToast('계약서를 삭제했습니다');
+    renderAll();
+  }; });
+}
+function ctSaveContract(){
+  const id = document.getElementById('ctTeacher').value;
+  const t = state.teachers.find(x => x.id === id);
+  if (!t) return showToast('강사를 먼저 선택해 주세요');
+  const f = ctReadForm();
+  if (f.type === 'hourly' && !f.rate && !f.weeklyHours && !f.weeklyCount){ return showToast('계약 시급과 주당 수업 시간을 입력해 주세요'); }
+  if (f.type === 'monthly' && !f.base){ return showToast('월 기본급을 입력해 주세요'); }
+  const auto = ctCalcBase(Object.assign({}, f, { override: null }), state.month);
+  const finalBase = f.type === 'monthly' ? f.base : (ctManualBase ? f.base : auto);
+  state.contracts[id] = Object.assign({}, f, {
+    base: finalBase,
+    override: (f.type === 'hourly' && ctManualBase) ? f.base : null,
+    updatedAt: new Date().toISOString()
+  });
+  saveState();
+  showToast(`${t.name} 계약서 저장 · 월 기본급 ${won(finalBase)}`);
+  ctFormFor = null;
+  renderAll();
+}
+
+/* ══ 급여명세서 공유 · 텍스트 복사 ══ */
+function buildSlipText(teacher){
+  const res = calcTeacher(teacher);
+  const L = [];
+  L.push('[쏘윌아이영어학원] 급여명세서');
+  L.push('강사명: ' + teacher.name + (teacher.en ? ' (' + teacher.en + ')' : ''));
+  L.push('지급월: ' + state.month);
+  L.push('근무요일: ' + (teacher.daysLabel || '-'));
+  L.push('발행일: ' + new Date().toISOString().slice(0, 10));
+  L.push('');
+  L.push('■ 지급 내역');
+  if (res.lines.length) res.lines.forEach(l => L.push('- ' + l.label + ': ' + qtyLabel(l.qty, l.unit) + ' × ' + won(l.rate) + ' = ' + won(l.amt)));
+  else L.push('- 내역 없음');
+  if (res.adjLines.length){
+    L.push('');
+    L.push('■ 보강 · 대강 · 휴강 내역');
+    res.adjLines.forEach(a => {
+      const q = a.type === 'custom' ? '직접 입력' : qtyLabel(a.qty, TYPE_LABELS[a.type].unit) + ' × ' + won(a.rate);
+      L.push('- ' + (a.memo || TYPE_LABELS[a.type].name) + ' [' + TYPE_LABELS[a.type].name + '] ' + q + ' = ' + (a.amt >= 0 ? '+' : '') + won(a.amt));
+    });
+  }
+  L.push('');
+  L.push('세전 합계: ' + won(res.gross));
+  if (state.useTax) L.push('3.3% 공제: -' + won(res.tax));
+  L.push('실수령액: ' + won(res.net));
+  L.push('');
+  L.push('위와 같이 정산하여 지급합니다. 쏘윌아이영어학원');
+  return L.join('\n');
+}
+async function copySlipText(teacher){
+  const text = buildSlipText(teacher);
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); ok = true; }
+  } catch(e){ ok = false; }
+  if (!ok){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+    } catch(e){ ok = false; }
+  }
+  return ok;
+}
+async function copySlip(){
+  const t = state.teachers.find(x => x.id === state.selectedId);
+  if (!t) return;
+  const ok = await copySlipText(t);
+  showToast(ok ? '명세서 텍스트를 복사했어요 · 카톡·문자에 붙여넣기' : '복사에 실패했어요. 미리보기를 길게 눌러 복사해 주세요');
+}
+async function shareSlip(){
+  const t = state.teachers.find(x => x.id === state.selectedId);
+  if (!t) return;
+  const text = buildSlipText(t);
+  if (navigator.share){
+    try {
+      await navigator.share({ title: `쏘윌아이영어학원 ${state.month} ${t.name} 급여명세서`, text });
+      return;
+    } catch(e){
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  const ok = await copySlipText(t);
+  showToast(ok ? '공유를 지원하지 않아 명세서 텍스트를 복사했어요' : '공유에 실패했어요. 명세서 텍스트 복사를 눌러 주세요');
+}
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function addAdjustment(teacherId, type, qty, memo){
+  if (!qty || isNaN(qty)) return showToast('수량을 입력해 주세요');
+  const adjs = getAdjustments();
+  if (!adjs[teacherId]) adjs[teacherId] = [];
+  adjs[teacherId].push({ type, qty:Number(qty), memo:memo || '' });
+  saveState();
+  showToast('변동 내역을 반영했습니다');
+  renderAll();
+}
+
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+}
+
+/* ══ PDF (A4, 순수 JS 생성) ══ */
+function generatePaySlipPDF(teacher){
+  const res = calcTeacher(teacher);
+  const W = 1240, H = 1754;
+  const scale = Math.min(1, window.devicePixelRatio || 1);
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const KR = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = '#1B365D';
+  ctx.fillRect(0, 0, W, 170);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `bold 42px ${KR}`;
+  ctx.fillText('쏘윌아이영어학원 급여명세서', 80, 92);
+  ctx.font = `24px ${KR}`;
+  ctx.fillStyle = '#CBD5E1';
+  ctx.fillText(`정산 귀속월: ${state.month}   |   발행일: ${new Date().toISOString().slice(0,10)}`, 80, 136);
+
+  ctx.fillStyle = '#F8FAFC';
+  ctx.strokeStyle = '#CBD5E1';
+  ctx.lineWidth = 2;
+  ctx.fillRect(80, 210, W - 160, 120);
+  ctx.strokeRect(80, 210, W - 160, 120);
+  ctx.fillStyle = '#0F172A';
+  ctx.font = `bold 30px ${KR}`;
+  ctx.fillText(`성명: ${teacher.name}${teacher.en ? ' (' + teacher.en + ')' : ''}`, 115, 262);
+  ctx.font = `22px ${KR}`;
+  ctx.fillStyle = '#475569';
+  ctx.fillText(`근무요일: ${teacher.daysLabel || '-'}   |   적용조건: ${teacher.specialNote || '학원 공통 기준'}`, 115, 305);
+
+  let y = 390;
+  ctx.fillStyle = '#E2E8F0';
+  ctx.fillRect(80, y, W - 160, 54);
+  ctx.fillStyle = '#1E293B';
+  ctx.font = `bold 22px ${KR}`;
+  ctx.fillText('항목 및 산출 기준', 105, y + 35);
+  ctx.textAlign = 'right';
+  ctx.fillText('수량 / 단가', 870, y + 35);
+  ctx.fillText('금액', W - 105, y + 35);
+  ctx.textAlign = 'left';
+  y += 54;
+
+  const rows = [].concat(
+    res.lines.map(l => ({
+      title: l.label + (l.isSpecial ? ' (특별단가)' : ''),
+      sub: `${qtyLabel(l.qty, l.unit)} × ${won(l.rate)}`,
+      amt: won(l.amt)
+    })),
+    res.adjLines.map(a => ({
+      title: `[변동] ${a.memo || TYPE_LABELS[a.type].name}`,
+      sub: a.type === 'custom' ? '직접 입력' : `${qtyLabel(a.qty, TYPE_LABELS[a.type].unit)} × ${won(a.rate)}`,
+      amt: (a.amt >= 0 ? '+' : '') + won(a.amt)
+    }))
+  );
+
+  rows.forEach((r, i) => {
+    if (i % 2 === 1){
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillRect(80, y, W - 160, 58);
+    }
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.beginPath(); ctx.moveTo(80, y + 58); ctx.lineTo(W - 80, y + 58); ctx.stroke();
+    ctx.fillStyle = '#0F172A';
+    ctx.font = `23px ${KR}`;
+    ctx.fillText(r.title, 105, y + 37);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#475569';
+    ctx.fillText(r.sub, 870, y + 37);
+    ctx.fillStyle = '#0F172A';
+    ctx.font = `bold 24px ${KR}`;
+    ctx.fillText(r.amt, W - 105, y + 37);
+    ctx.textAlign = 'left';
+    y += 58;
+  });
+
+  y += 35;
+  const boxH = state.useTax ? 195 : 135;
+  ctx.fillStyle = '#F1F5F9';
+  ctx.fillRect(80, y, W - 160, boxH);
+  ctx.strokeStyle = '#1B365D';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(80, y, W - 160, boxH);
+
+  ctx.font = `25px ${KR}`;
+  ctx.fillStyle = '#334155';
+  ctx.fillText('지급 총액 (세전)', 115, y + 50);
+  ctx.textAlign = 'right';
+  ctx.fillText(won(res.gross), W - 115, y + 50);
+  ctx.textAlign = 'left';
+
+  if (state.useTax){
+    ctx.fillStyle = '#B91C1C';
+    ctx.fillText('사업소득세 공제 (3.3%)', 115, y + 100);
+    ctx.textAlign = 'right';
+    ctx.fillText('-' + won(res.tax), W - 115, y + 100);
+    ctx.textAlign = 'left';
+  }
+
+  const netY = state.useTax ? y + 162 : y + 105;
+  ctx.fillStyle = '#1B365D';
+  ctx.font = `bold 34px ${KR}`;
+  ctx.fillText('실 수령액', 115, netY);
+  ctx.textAlign = 'right';
+  ctx.fillText(won(res.net), W - 115, netY);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#64748B';
+  ctx.font = `20px ${KR}`;
+  ctx.fillText('위와 같이 급여를 정산하여 지급합니다.    쏘윌아이영어학원', 80, H - 90);
+
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+  const b64 = dataUrl.split(',')[1];
+  const bin = atob(b64);
+  const imgBytes = new Uint8Array(bin.length);
+  for (let i=0;i<bin.length;i++) imgBytes[i] = bin.charCodeAt(i);
+
+  const enc = new TextEncoder();
+  const parts = [];
+  const offsets = [];
+  let len = 0;
+  const pushStr = s => { const u = enc.encode(s); parts.push(u); len += u.length; };
+  const pushBytes = u => { parts.push(u); len += u.length; };
+  const objStart = id => { offsets[id] = len; pushStr(`${id} 0 obj\n`); };
+
+  pushStr('%PDF-1.4\n');
+  objStart(1); pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  objStart(2); pushStr('<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  objStart(3); pushStr('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+  objStart(4); pushStr(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+  pushBytes(imgBytes);
+  pushStr('\nendstream\nendobj\n');
+  const content = 'q\n595 0 0 842 0 0 cm\n/Im0 Do\nQ\n';
+  objStart(5); pushStr(`<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
+
+  const xrefPos = len;
+  pushStr('xref\n0 6\n0000000000 65535 f \n');
+  for (let i=1;i<=5;i++) pushStr(String(offsets[i]).padStart(10,'0') + ' 00000 n \n');
+  pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+  const blob = new Blob(parts, { type:'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `쏘윌아이_${state.month}_${teacher.name}_급여명세서.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  showToast('PDF 급여명세서를 생성했습니다');
+}
+
+/* ══ 로그인 역할 분리 (관리자 / 강사) ══ */
+const TPIN_HASH = 'efd5a8fcc935934ffec72f569d90fdc7f09ae7bd3fc512a220fcc8e70cdc5790';
+let lockRole = 'admin';
+async function sha256Hex(str){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function isTeacherPin(pin){
+  try { return (await sha256Hex('sowill-teacher:' + pin)) === TPIN_HASH; } catch(e){ return false; }
+}
+function goTeacherPortal(pin){
+  try { sessionStorage.setItem('sowill_tr_pin', pin); } catch(e){}
+  location.href = '../timetable/?mode=teacher';
+}
+function setLockRole(role){
+  lockRole = role;
+  document.querySelectorAll('.role-tab').forEach(b => {
+    const on = b.dataset.role === role;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.getElementById('pinLabel').textContent = role === 'teacher' ? '강사 비밀번호' : '관리자 비밀번호';
+  document.getElementById('unlockBtn').textContent = role === 'teacher' ? '강사 로그인' : '관리자 로그인';
+  document.getElementById('lockFoot').innerHTML = role === 'teacher'
+    ? '강사는 반별 숙제 · Class Report만 쓸 수 있습니다.<br>급여 · 시급 · 관리자 총괄 · 학생 개인정보는 열리지 않습니다.'
+    : '강사 명단·시급·시간표는 암호화되어 저장되어 있습니다.<br>비밀번호를 모르면 열리지 않습니다.';
+  document.getElementById('pinInput').value = '';
+  document.getElementById('lockErr').textContent = '';
+  document.getElementById('pinInput').focus();
+}
+document.querySelectorAll('.role-tab').forEach(b => { b.onclick = () => setLockRole(b.dataset.role); });
+
+/* ══ 잠금 / 해제 ══ */
+const lockScreen = document.getElementById('lockScreen');
+const appShell = document.getElementById('appShell');
+
+function showApp(){
+  lockScreen.style.display = 'none';
+  appShell.hidden = false;
+}
+function showLock(message){
+  appShell.hidden = true;
+  lockScreen.style.display = 'flex';
+  const err = document.getElementById('lockErr');
+  err.textContent = message || '';
+  const inp = document.getElementById('pinInput');
+  inp.value = '';
+  setTimeout(() => inp.focus(), 60);
+}
+
+let failCount = 0;
+let lockUntil = 0;
+
+async function unlockWithPin(pin){
+  const key = await deriveKey(pin, ENC.salt, ENC.iter);
+  // 1) 암호문 검증 (틀린 PIN이면 여기서 예외)
+  const baseText = await decryptText(key, ENC.iv, ENC.ct);
+  const base = JSON.parse(baseText);
+  BASE = base;
+  CRYPTO_KEY = key;
+
+  // 2) 이 브라우저에 저장된 작업본 복원
+  let restored = null;
+  const savedRaw = localStorage.getItem(STORE_KEY);
+  if (savedRaw){
+    try {
+      const saved = JSON.parse(savedRaw);
+      restored = JSON.parse(await decryptText(key, saved.iv, saved.ct));
+    } catch(e){ restored = null; }
+  }
+  state = restored && restored.teachers ? restored : freshState(base);
+  if (!state.contracts) state.contracts = {};
+
+  // 3) 세션 유지용 키 보관 (탭 닫으면 사라짐)
+  const rawKey = await crypto.subtle.exportKey('raw', key);
+  sessionStorage.setItem(SESSION_KEY, bufToB64(rawKey));
+
+  showApp();
+  renderAll();
+  if (restored){
+    const tag = document.getElementById('autosaveTag');
+    if (tag) tag.textContent = '불러온 작업본 · 마지막 저장 ' + new Date().toLocaleDateString('ko-KR');
+  }
+}
+
+document.getElementById('lockForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const now = Date.now();
+  const err = document.getElementById('lockErr');
+  if (now < lockUntil){
+    err.textContent = `잠시 후 다시 시도하세요 (${Math.ceil((lockUntil - now) / 1000)}초)`;
+    return;
+  }
+  const pin = document.getElementById('pinInput').value.trim();
+  if (!pin){ err.textContent = '비밀번호를 입력하세요'; return; }
+  const btn = document.getElementById('unlockBtn');
+  btn.disabled = true;
+  btn.textContent = '확인 중…';
+  err.textContent = '';
+  try {
+    if (lockRole === 'teacher'){
+      if (await isTeacherPin(pin)){ goTeacherPortal(pin); return; }
+      throw new Error('wrong teacher pin');
+    }
+    try {
+      await unlockWithPin(pin);
+    } catch(ex){
+      // 관리자 PIN은 아니지만 강사 PIN이면 강사 일지 화면으로
+      if (await isTeacherPin(pin)){ goTeacherPortal(pin); return; }
+      throw ex;
+    }
+  } catch(ex){
+    failCount++;
+    if (failCount >= 5){ lockUntil = Date.now() + 30000; failCount = 0; err.textContent = '비밀번호를 5번 틀렸습니다. 30초 후 다시 시도하세요.'; }
+    else err.textContent = lockRole === 'teacher' ? `강사 비밀번호가 맞지 않습니다 (${failCount}/5)` : `비밀번호가 맞지 않습니다 (${failCount}/5)`;
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinInput').focus();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = lockRole === 'teacher' ? '강사 로그인' : '관리자 로그인';
+  }
+};
+
+document.getElementById('lockBtn').onclick = () => {
+  sessionStorage.removeItem(SESSION_KEY);
+  state = null; CRYPTO_KEY = null;
+  showLock('');
+};
+
+/* ══ 백업 / 복원 ══ */
+document.getElementById('backupBtn').onclick = () => {
+  const payload = {
+    app: 'sowill-payroll', version: 1,
+    exportedAt: new Date().toISOString(),
+    data: state
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `쏘윌아이_급여정산_백업_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  showToast('백업 파일을 저장했습니다. 다른 PC에서 "불러오기"로 열 수 있습니다.');
+};
+
+const restoreFile = document.getElementById('restoreFile');
+document.getElementById('restoreBtn').onclick = () => restoreFile.click();
+restoreFile.onchange = (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const data = parsed.data || parsed;
+      if (!data || !Array.isArray(data.teachers) || !data.rates) throw new Error('형식이 맞지 않습니다');
+      if (!confirm('지금 화면의 내용을 백업 파일 내용으로 바꿀까요? (현재 작업본은 덮어써집니다)')) return;
+      state = Object.assign(freshState(BASE), data);
+      if (!state.contracts) state.contracts = {};
+      saveState();
+      renderAll();
+      showToast('백업을 불러왔습니다');
+    } catch(ex){
+      alert('백업 파일을 읽을 수 없습니다.\n' + ex.message);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+
+/* ══ 이벤트 ══ */
+document.querySelectorAll('.tab-btn').forEach(b => {
+  b.onclick = () => switchTab(b.dataset.tab);
+});
+
+document.getElementById('prevMonth').onclick = () => {
+  const [y, m] = state.month.split('-').map(Number);
+  const d = new Date(y, m - 2, 1);
+  state.month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}`;
+  saveState(); renderAll();
+};
+document.getElementById('nextMonth').onclick = () => {
+  const [y, m] = state.month.split('-').map(Number);
+  const d = new Date(y, m, 1);
+  state.month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}`;
+  saveState(); renderAll();
+};
+document.getElementById('toggleTaxBtn').onclick = () => { state.useTax = !state.useTax; saveState(); renderAll(); };
+document.getElementById('toggleCalendarBtn').onclick = () => { state.useCalendar = !state.useCalendar; saveState(); renderAll(); };
+
+document.getElementById('addAdjBtn').onclick = () => {
+  const type = document.getElementById('adjType').value;
+  const qty = parseFloat(document.getElementById('adjQty').value);
+  const memo = document.getElementById('adjMemo').value.trim();
+  addAdjustment(state.selectedId, type, qty, memo);
+  document.getElementById('adjMemo').value = '';
+};
+
+document.getElementById('clearAdjBtn').onclick = () => {
+  if (!confirm('이번 달 변동 내역과 수량 조정을 모두 지울까요?')) return;
+  const { adj, ovr } = monthData();
+  adj[state.selectedId] = [];
+  delete ovr[state.selectedId];
+  saveState();
+  showToast('이달 변동 내역을 초기화했습니다');
+  renderAll();
+};
+
+document.getElementById('downloadPdfBtn').onclick = () => {
+  const t = state.teachers.find(x => x.id === state.selectedId);
+  if (t) generatePaySlipPDF(t);
+};
+document.getElementById('copySlipBtn').onclick = copySlip;
+document.getElementById('shareSlipBtn').onclick = shareSlip;
+document.getElementById('ctSaveBtn').onclick = ctSaveContract;
+document.getElementById('ctAutoBtn').onclick = () => { ctManualBase = false; ctPreview(); showToast('자동 계산값으로 되돌렸습니다'); };
+document.getElementById('ctDelBtn').onclick = () => {
+  const id = document.getElementById('ctTeacher').value;
+  const t = state.teachers.find(x => x.id === id);
+  if (!t || !getContract(t)) return showToast('삭제할 계약서가 없습니다');
+  if (!confirm(t.name + ' 강사의 계약서를 삭제할까요?')) return;
+  delete state.contracts[id];
+  saveState();
+  ctFormFor = null;
+  showToast('계약서를 삭제했습니다');
+  renderAll();
+};
+
+document.getElementById('saveRatesBtn').onclick = () => {
+  state.rates = {
+    hourly: Number(document.getElementById('rateHourly').value) || 0,
+    tutoring: Number(document.getElementById('rateTutoring').value) || 0,
+    class40: Number(document.getElementById('rateClass40').value) || 0,
+    class30: Number(document.getElementById('rateClass30').value) || 0,
+    class70: Number(document.getElementById('rateClass70').value) || 0,
+    middle: Number(document.getElementById('rateMiddle').value) || 0
+  };
+  saveState();
+  showToast('공통 단가를 저장했습니다');
+  renderAll();
+};
+
+document.getElementById('resetDefaultBtn').onclick = () => {
+  if (!confirm('공통 단가와 강사 명단을 처음 배포된 초기값으로 되돌릴까요?\n(이번 달 변동 내역은 그대로 남습니다)')) return;
+  const fresh = freshState(BASE);
+  state.rates = fresh.rates;
+  state.teachers = fresh.teachers;
+  state.selectedId = fresh.selectedId;
+  saveState();
+  showToast('초기 기준표로 복원했습니다');
+  renderAll();
+};
+
+document.getElementById('addTeacherBtn').onclick = () => {
+  const name = document.getElementById('newName').value.trim();
+  if (!name) return showToast('강사 이름을 입력해 주세요');
+  const daysLabel = document.getElementById('newDays').value.trim() || '주간';
+  const tut = parseFloat(document.getElementById('newTut').value) || 0;
+  const c40 = parseFloat(document.getElementById('newC40').value) || 0;
+  const hr = parseFloat(document.getElementById('newHr').value) || 0;
+  const specTut = parseFloat(document.getElementById('newSpecTut').value);
+
+  const id = 't_' + Date.now();
+  const special = {};
+  if (!isNaN(specTut) && specTut > 0) special.tutoring = specTut;
+  state.teachers.push({
+    id, name, en:'', daysLabel, special,
+    specialNote: special.tutoring ? `튜터링 ${won(special.tutoring)}/시` : '',
+    daySchedule: { 1: { tutoring:tut, class40:c40, hourly:hr } }
+  });
+  saveState();
+  document.getElementById('newName').value = '';
+  document.getElementById('newSpecTut').value = '';
+  showToast(`${name} 강사를 추가했습니다`);
+  renderAll();
+};
+
+/* ══ 부팅 ══ */
+(async function boot(){
+  if (!window.crypto || !crypto.subtle){
+    showLock('이 브라우저는 암호화 기능을 지원하지 않습니다. Chrome·Edge 최신 버전으로 열어 주세요.');
+    return;
+  }
+  const savedKey = sessionStorage.getItem(SESSION_KEY);
+  if (savedKey){
+    try {
+      const key = await crypto.subtle.importKey('raw', b64ToBuf(savedKey), { name:'AES-GCM' }, true, ['encrypt','decrypt']);
+      const base = JSON.parse(await decryptText(key, ENC.iv, ENC.ct));
+      BASE = base; CRYPTO_KEY = key;
+      let restored = null;
+      const savedRaw = localStorage.getItem(STORE_KEY);
+      if (savedRaw){
+        try {
+          const saved = JSON.parse(savedRaw);
+          restored = JSON.parse(await decryptText(key, saved.iv, saved.ct));
+        } catch(e){ restored = null; }
+      }
+      state = restored && restored.teachers ? restored : freshState(base);
+      if (!state.contracts) state.contracts = {};
+      showApp();
+      renderAll();
+      return;
+    } catch(e){
+      sessionStorage.removeItem(SESSION_KEY);
+    }
+  }
+  showLock('');
+})();
+</script>
+</body>
+</html>
